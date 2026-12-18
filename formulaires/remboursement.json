@@ -1,0 +1,13 @@
+{
+  "nom": "remboursement",
+  "titre": "Demande de remboursement",
+  "description": "Demander le remboursement d'une dépense déjà payée.",
+  "champs": [
+    {"nom": "nom_complet", "type": "texte", "obligatoire": true, "question": "Quel est votre nom complet ?"},
+    {"nom": "montant", "type": "montant", "obligatoire": true, "format": "nombre positif, en dollars", "question": "Quel est le montant à rembourser ?"},
+    {"nom": "date_depense", "type": "date", "obligatoire": true, "format": "AAAA-MM-JJ", "question": "À quelle date la dépense a-t-elle été faite ?"},
+    {"nom": "motif", "type": "texte", "obligatoire": true, "question": "Quel est le motif de la dépense ?"},
+    {"nom": "categorie", "type": "choix", "obligatoire": false, "valeurs": ["transport", "repas", "hebergement", "materiel", "autre"]},
+    {"nom": "numero_facture", "type": "texte", "obligatoire": false}
+  ]
+}

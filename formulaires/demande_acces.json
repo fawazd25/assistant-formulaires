@@ -1,0 +1,13 @@
+{
+  "nom": "demande_acces",
+  "titre": "Demande d'accès",
+  "description": "Demander l'accès à un système informatique, avec un niveau d'accès et une période.",
+  "champs": [
+    {"nom": "nom_complet", "type": "texte", "obligatoire": true, "question": "Quel est votre nom complet ?"},
+    {"nom": "systeme", "type": "texte", "obligatoire": true, "question": "À quel système voulez-vous accéder ?"},
+    {"nom": "niveau_acces", "type": "choix", "obligatoire": true, "valeurs": ["lecture", "ecriture", "administrateur"], "question": "Quel niveau d'accès demandez-vous : lecture, écriture ou administrateur ?"},
+    {"nom": "date_debut", "type": "date", "obligatoire": true, "format": "AAAA-MM-JJ", "question": "À partir de quelle date avez-vous besoin de l'accès ?"},
+    {"nom": "date_fin", "type": "date", "obligatoire": false, "format": "AAAA-MM-JJ", "apres": "date_debut"},
+    {"nom": "justification", "type": "texte", "obligatoire": true, "question": "Pourquoi avez-vous besoin de cet accès ?"}
+  ]
+}

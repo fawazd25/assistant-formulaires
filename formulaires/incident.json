@@ -1,0 +1,13 @@
+{
+  "nom": "incident",
+  "titre": "Déclaration d'incident",
+  "description": "Déclarer un incident survenu à une date et dans un lieu donnés.",
+  "champs": [
+    {"nom": "nom_complet", "type": "texte", "obligatoire": true, "question": "Quel est votre nom complet ?"},
+    {"nom": "date_incident", "type": "date", "obligatoire": true, "format": "AAAA-MM-JJ", "question": "À quelle date l'incident a-t-il eu lieu ?"},
+    {"nom": "lieu", "type": "texte", "obligatoire": true, "question": "Où l'incident a-t-il eu lieu ?"},
+    {"nom": "description", "type": "texte", "obligatoire": true, "question": "Pouvez-vous décrire ce qui s'est passé ?"},
+    {"nom": "gravite", "type": "choix", "obligatoire": false, "valeurs": ["faible", "moyenne", "elevee"]},
+    {"nom": "blesses", "type": "choix", "obligatoire": false, "valeurs": ["oui", "non"]}
+  ]
+}
