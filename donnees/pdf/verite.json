@@ -1,0 +1,255 @@
+{
+  "f01": {
+    "fichier": "f01.pdf",
+    "formulaire": "changement_adresse",
+    "valeurs": {
+      "nom_complet": "Léa Tremblay",
+      "nouvelle_adresse": "2325 rue de l'Université, Québec",
+      "code_postal": "G1V 0A6",
+      "date_effet": "2027-02-01",
+      "ancienne_adresse": null,
+      "telephone": null
+    },
+    "difficulte": null
+  },
+  "f02": {
+    "fichier": "f02.pdf",
+    "formulaire": "changement_adresse",
+    "valeurs": {
+      "nom_complet": "Karim Benali",
+      "nouvelle_adresse": "88 rue King Ouest, Sherbrooke",
+      "code_postal": "J1H 1P8",
+      "date_effet": "2027-05-15",
+      "ancienne_adresse": "14 rue Wellington, Sherbrooke",
+      "telephone": "819-555-0142"
+    },
+    "difficulte": null
+  },
+  "f03": {
+    "fichier": "f03.pdf",
+    "formulaire": "changement_adresse",
+    "valeurs": {
+      "nom_complet": "Chloé Lavoie",
+      "nouvelle_adresse": "5 avenue des Pins, Montréal",
+      "code_postal": "H2W 1P4",
+      "date_effet": "2027-07-01",
+      "ancienne_adresse": null,
+      "telephone": "514-555-0199"
+    },
+    "difficulte": null
+  },
+  "f04": {
+    "fichier": "f04.pdf",
+    "formulaire": "changement_adresse",
+    "valeurs": {
+      "nom_complet": "Hugo Bergeron",
+      "nouvelle_adresse": "310 boulevard Talbot, Saguenay",
+      "code_postal": "G7H 4B3",
+      "date_effet": "2027-09-30",
+      "ancienne_adresse": "42 rue Racine Est, Saguenay",
+      "telephone": null
+    },
+    "difficulte": null
+  },
+  "f05": {
+    "fichier": "f05.pdf",
+    "formulaire": "demande_acces",
+    "valeurs": {
+      "nom_complet": "Nadia Ouellet",
+      "systeme": "Portail RH",
+      "niveau_acces": "lecture",
+      "date_debut": "2027-01-11",
+      "date_fin": null,
+      "justification": "Consulter les dossiers de mon équipe"
+    },
+    "difficulte": null
+  },
+  "f06": {
+    "fichier": "f06.pdf",
+    "formulaire": "demande_acces",
+    "valeurs": {
+      "nom_complet": "Samuel Girard",
+      "systeme": "Serveur Orion",
+      "niveau_acces": "administrateur",
+      "date_debut": "2027-02-01",
+      "date_fin": "2027-06-30",
+      "justification": "Migration des bases de données"
+    },
+    "difficulte": null
+  },
+  "f07": {
+    "fichier": "f07.pdf",
+    "formulaire": "demande_acces",
+    "valeurs": {
+      "nom_complet": "Inès Morin",
+      "systeme": "Outil de paie Zénith",
+      "niveau_acces": "ecriture",
+      "date_debut": "2027-03-15",
+      "date_fin": null,
+      "justification": "Remplacement d'une collègue en congé"
+    },
+    "difficulte": null
+  },
+  "f08": {
+    "fichier": "f08.pdf",
+    "formulaire": "demande_acces",
+    "valeurs": {
+      "nom_complet": "Victor Pelletier",
+      "systeme": "Entrepôt de données Nova",
+      "niveau_acces": "lecture",
+      "date_debut": "2027-04-01",
+      "date_fin": "2027-12-31",
+      "justification": "Projet d'analyse des ventes"
+    },
+    "difficulte": null
+  },
+  "f09": {
+    "fichier": "f09.pdf",
+    "formulaire": "incident",
+    "valeurs": {
+      "nom_complet": "Julie Fortin",
+      "date_incident": "2027-01-20",
+      "lieu": "Cafétéria, 2e étage",
+      "description": "Un plateau a renversé du café brûlant sur le comptoir.",
+      "gravite": "faible",
+      "blesses": "non"
+    },
+    "difficulte": null
+  },
+  "f10": {
+    "fichier": "f10.pdf",
+    "formulaire": "incident",
+    "valeurs": {
+      "nom_complet": "Marc Lessard",
+      "date_incident": "2027-02-14",
+      "lieu": "Quai de chargement 3",
+      "description": "Un chariot élévateur a heurté une palette.",
+      "gravite": "moyenne",
+      "blesses": null
+    },
+    "difficulte": null
+  },
+  "f11": {
+    "fichier": "f11.pdf",
+    "formulaire": "incident",
+    "valeurs": {
+      "nom_complet": "Sophie Bouchard",
+      "date_incident": "2027-03-08",
+      "lieu": "Laboratoire B-210",
+      "description": "Fuite d'eau au plafond au-dessus d'un poste de travail.",
+      "gravite": "elevee",
+      "blesses": "non"
+    },
+    "difficulte": null
+  },
+  "f12": {
+    "fichier": "f12.pdf",
+    "formulaire": "remboursement",
+    "valeurs": {
+      "nom_complet": "Ana Silva",
+      "montant": 42.5,
+      "date_depense": "2027-03-10",
+      "motif": "Taxi pour une réunion client",
+      "categorie": "transport",
+      "numero_facture": null
+    },
+    "difficulte": null
+  },
+  "f13": {
+    "fichier": "f13.pdf",
+    "formulaire": "remboursement",
+    "valeurs": {
+      "nom_complet": "Thomas Caron",
+      "montant": 189.99,
+      "date_depense": "2027-02-22",
+      "motif": "Clavier et souris pour le télétravail",
+      "categorie": "materiel",
+      "numero_facture": "F-20871"
+    },
+    "difficulte": null
+  },
+  "f14": {
+    "fichier": "f14.pdf",
+    "formulaire": "remboursement",
+    "valeurs": {
+      "nom_complet": "Émilie Gauthier",
+      "montant": 312.0,
+      "date_depense": "2027-04-05",
+      "motif": "Deux nuits d'hôtel pour un congrès",
+      "categorie": "hebergement",
+      "numero_facture": "HT-5531"
+    },
+    "difficulte": null
+  },
+  "f15": {
+    "fichier": "f15.pdf",
+    "formulaire": "remboursement",
+    "valeurs": {
+      "nom_complet": "Louis Nadeau",
+      "montant": 27.35,
+      "date_depense": "2027-01-28",
+      "motif": "Dîner avec un stagiaire",
+      "categorie": "repas",
+      "numero_facture": null
+    },
+    "difficulte": null
+  },
+  "f16": {
+    "fichier": "f16.pdf",
+    "formulaire": "changement_adresse",
+    "valeurs": {
+      "nom_complet": "Gabriel Roy",
+      "nouvelle_adresse": "77 rue Principale, Rimouski",
+      "code_postal": "G5L 1X9",
+      "date_effet": "2027-08-01",
+      "ancienne_adresse": null,
+      "telephone": null
+    },
+    "difficulte": "deux colonnes, valeurs avant les libellés"
+  },
+  "f17": {
+    "fichier": "f17.pdf",
+    "formulaire": "remboursement",
+    "valeurs": {
+      "nom_complet": "Rose Dufour",
+      "montant": 64.8,
+      "date_depense": null,
+      "motif": "Billets de train pour une formation",
+      "categorie": "transport",
+      "numero_facture": null
+    },
+    "difficulte": "date_depense vide (libellé sans valeur)"
+  },
+  "f18": {
+    "fichier": "f18.pdf",
+    "formulaire": "incident",
+    "valeurs": {
+      "nom_complet": "Alexis Martel",
+      "date_incident": "2027-03-04",
+      "lieu": "Stationnement P1",
+      "description": "Le 6 mars 2027, une barrière automatique s'est abaissée sur une voiture.",
+      "gravite": null,
+      "blesses": "non"
+    },
+    "difficulte": "deux dates contradictoires (champ 2027-03-04, description 6 mars 2027)"
+  },
+  "f19": {
+    "fichier": "f19.pdf",
+    "formulaire": "remboursement",
+    "valeurs": {
+      "nom_complet": "Daniel Wright",
+      "montant": 1250.0,
+      "date_depense": "2027-02-17",
+      "motif": "Conference registration fee",
+      "categorie": "autre",
+      "numero_facture": "INV-0093"
+    },
+    "difficulte": "libellés en anglais, montant $1,250.00, date en toutes lettres"
+  },
+  "f20": {
+    "fichier": "f20.pdf",
+    "formulaire": "aucun",
+    "valeurs": {},
+    "difficulte": "hors sujet (compte rendu avec date et lieu)"
+  }
+}
