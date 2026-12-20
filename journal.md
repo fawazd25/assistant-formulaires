@@ -48,3 +48,13 @@ Sur « J'ai payé 30 $ de taxi hier pour aller chez un client. Ana Silva », lla
 **Limite importante : une règle vérifie un format, pas une vérité.** Une hallucination bien formée passe toutes les règles. C'est le même piège que le code postal inventé de la séance 1. Seule l'évaluation contre les valeurs attendues (le champ devait être `null`) la détecte.
 
 Autre observation : sur « La semaine dernière, une étagère est tombée… », qwen3:4b a renvoyé la chaîne `"null"` au lieu de la valeur `null`. Ici, la règle la rattrape, parce que `"null"` n'est pas une date valide : une erreur mal formée est facile à attraper, une erreur bien formée ne l'est pas.
+
+## Séance 4 : lire des PDF
+
+### Partage réglage / test des 20 PDF (fixé le 2026-12-20, avant toute extraction)
+
+Je mets une petite part en réglage : 5 PDF sur 20, dans `donnees/pdf/split.json`. Le réglage contient le premier PDF normal de chaque formulaire (f01, f05, f09, f12) et f16, le PDF à deux colonnes de l'exercice. Les 15 autres vont en test, dont 4 des 5 PDF difficiles (f17 à f20). J'ai suivi une règle fixe plutôt qu'un tirage : aucun résultat n'existait, donc rien ne pouvait influencer le choix.
+
+Pourquoi ne pas tout mettre en test : l'exercice oblige à lancer l'extraction sur f16 et à regarder le résultat, donc f16 ne peut plus servir d'examen. Et les PDF n'ont pas la même forme que les phrases (« Libellé : valeur »), donc il faut quelques exemples pour régler le prompt sur ce format. Le prix : il ne reste que 15 PDF en test, donc des intervalles de confiance larges (voir la section 1.4).
+
+Honnêteté : à la date du partage, aucun modèle n'avait vu les 20 PDF. J'avais seulement lu leur texte avec `get_text` pour vérifier la génération, et l'essai de bout en bout de la séance 3 portait sur un autre PDF, créé à part.
