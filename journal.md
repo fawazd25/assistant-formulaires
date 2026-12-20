@@ -38,3 +38,13 @@ Aucune réponse invalide sur les trois configurations : `mesurer_choix.py` les c
 **Confiance : logprobs plutôt qu'un champ `confiance`.** Je n'ai pas repris le champ `confiance` du guide dans `ChoixFormulaire`, parce qu'une confiance que le modèle déclare lui-même est un texte généré comme un autre, alors que les logprobs mesurent la probabilité qu'il donne réellement à chaque réponse.
 
 **Aide d'une IA.** La fonction `_confiance` de `assistant/choisir.py` a été écrite avec l'aide de Claude (Claude Code). Son principe : Ollama renvoie, pour chaque jeton généré, sa log-probabilité et les 20 jetons les plus probables, calculés avant la contrainte du format. La fonction repère le premier jeton de la valeur de `formulaire`. Elle additionne ensuite la probabilité (exp du logprob) des jetons qui commencent une des réponses du prompt, puis renormalise pour que la somme fasse 1. Avec `think=True`, les logprobs incluent la réflexion : la fonction ne garde que les derniers jetons, ceux qui forment la réponse.
+
+## Séance 3 : une date inventée que la règle ne voit pas
+
+J'ai cherché une phrase où le modèle invente une date (extraction minimale, température 0, `think=False` pour qwen3). Sur les phrases de réglage sans date (rb05 sans `date_depense`, da02 et da04 sans `date_fin`), les deux modèles mettent correctement `null`. J'ai donc écrit deux phrases à la main avec une date relative, hors du jeu de données.
+
+Sur « J'ai payé 30 $ de taxi hier pour aller chez un client. Ana Silva », llama3.2:3b remplit `date_depense = "2024-01-01"`. La phrase ne permet pas de connaître la date (on ne sait pas quel jour est « hier »), donc cette date est inventée. Pourtant `verifier` ne renvoie aucun problème : `2024-01-01` est une date AAAA-MM-JJ valide.
+
+**Limite importante : une règle vérifie un format, pas une vérité.** Une hallucination bien formée passe toutes les règles. C'est le même piège que le code postal inventé de la séance 1. Seule l'évaluation contre les valeurs attendues (le champ devait être `null`) la détecte.
+
+Autre observation : sur « La semaine dernière, une étagère est tombée… », qwen3:4b a renvoyé la chaîne `"null"` au lieu de la valeur `null`. Ici, la règle la rattrape, parce que `"null"` n'est pas une date valide : une erreur mal formée est facile à attraper, une erreur bien formée ne l'est pas.
