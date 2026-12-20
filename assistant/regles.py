@@ -1,0 +1,65 @@
+"""Règles déterministes : le modèle propose, les règles décident.
+
+verifier() ne lève jamais d'exception sur le contenu : chaque problème
+devient un message dans la liste renvoyée.
+"""
+import json
+import re
+from datetime import date
+from pathlib import Path
+
+DOSSIER_FORMULAIRES = Path(__file__).resolve().parent.parent / "formulaires"
+
+MOTIF_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+MOTIF_CODE_POSTAL = re.compile(r"^[A-Z]\d[A-Z] \d[A-Z]\d$")
+
+
+def charger_formulaire(nom: str) -> dict:
+    with open(DOSSIER_FORMULAIRES / f"{nom}.json", encoding="utf-8") as f:
+        return json.load(f)
+
+
+def _date_valide(valeur) -> bool:
+    if not isinstance(valeur, str) or not MOTIF_DATE.match(valeur):
+        return False
+    try:
+        date.fromisoformat(valeur)  # refuse aussi 2027-02-30
+        return True
+    except ValueError:
+        return False
+
+
+def verifier(nom_formulaire: str, valeurs: dict) -> list[str]:
+    """Renvoie la liste des problèmes de contenu (vide si tout est correct).
+
+    Les champs à null sont ignorés ici : un champ absent n'est pas un
+    problème de format.
+    """
+    problemes = []
+    champs = charger_formulaire(nom_formulaire)["champs"]
+
+    for champ in champs:
+        nom = champ["nom"]
+        valeur = valeurs.get(nom)
+        if valeur is None:
+            continue
+
+        if champ["type"] == "date" and not _date_valide(valeur):
+            problemes.append(f"{nom} : « {valeur} » n'est pas une date AAAA-MM-JJ valide")
+        elif champ["type"] == "code_postal" and not (
+            isinstance(valeur, str) and MOTIF_CODE_POSTAL.match(valeur)
+        ):
+            problemes.append(f"{nom} : « {valeur} » ne respecte pas le format A1A 1A1")
+        elif champ["type"] == "montant" and not (
+            isinstance(valeur, (int, float)) and valeur > 0
+        ):
+            problemes.append(f"{nom} : {valeur} n'est pas un montant positif")
+
+        # Ordre des dates, ex. date_fin après date_debut
+        reference = champ.get("apres")
+        if reference:
+            valeur_ref = valeurs.get(reference)
+            if _date_valide(valeur) and _date_valide(valeur_ref) and valeur <= valeur_ref:
+                problemes.append(f"{nom} ({valeur}) doit être après {reference} ({valeur_ref})")
+
+    return problemes
