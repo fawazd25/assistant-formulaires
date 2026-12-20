@@ -18,3 +18,23 @@ Sur seulement 20 documents, un écart de 0,05 (0,80 contre 0,85) correspond à l
 
 Le partage des données n'aide pas le modèle à mieux classer : il sert à mesurer honnêtement ses performances. Les phrases de réglage sont des exercices d'entraînement, sur lesquels on peut ajuster le prompt autant qu'on veut. Les phrases de test sont l'examen final. On ne les regarde qu'une fois, à la fin, pour savoir comment le prompt se comporte sur des phrases qui n'ont pas servi à le régler. Il faut donc fixer le partage et le commiter avant d'obtenir le moindre résultat. Si on voyait les prédictions avant de diviser les données, on risquerait, même sans le vouloir, de mettre les cas difficiles en réglage et les cas réussis en test. Le score final serait gonflé et la mesure faussée, ce qui est une forme de fuite de données. Le commit de `split.json`, antérieur à tout résultat, sert de preuve : n'importe qui peut vérifier dans l'historique Git que le partage n'a pas bougé après coup.
 
+
+## Séance 2 : choisir le formulaire (réglage, 10 phrases)
+
+Mesuré avec `mesurer_choix.py` (température 0, latence médiane après un appel de chauffe).
+
+| Modèle | Exactitude | Latence médiane |
+|---|---|---|
+| qwen3:4b, `think=False` | 9/10 | 0,47 s |
+| qwen3:4b, `think=True` | 9/10 | 8,05 s |
+| llama3.2:3b | 9/10 | 0,35 s |
+
+Avec Qwen3, la réflexion multiplie la latence par environ 17 sans gagner une seule phrase sur le réglage. Les trois configurations ratent la même phrase, au04 (« Je déménage et j'ai payé le camion moi-même… ») : elles répondent `changement_adresse` avec une confiance proche de 1, alors que la phrase touche deux formulaires.
+
+**Exercice : retirer « aucun » du Literal.** Sur au01 (la météo), les deux modèles mettent plus de 99 % de leur probabilité sur `aucun`, mais le format les force à choisir ailleurs : qwen3 prend `demande_acces` et llama3.2 prend `incident`, chacun avec une confiance quasi nulle. Sur au04, rien ne change : les modèles choisissaient déjà `changement_adresse`. Sans « aucun », le schéma oblige le modèle à donner une mauvaise réponse qui a l'air valide, et rien dans le JSON ne le signale. Seuls les logprobs le révèlent.
+
+Aucune réponse invalide sur les trois configurations : `mesurer_choix.py` les compte à part et ne les compte jamais comme justes, même si `choisir` les replie sur `aucun`.
+
+**Confiance : logprobs plutôt qu'un champ `confiance`.** Je n'ai pas repris le champ `confiance` du guide dans `ChoixFormulaire`, parce qu'une confiance que le modèle déclare lui-même est un texte généré comme un autre, alors que les logprobs mesurent la probabilité qu'il donne réellement à chaque réponse.
+
+**Aide d'une IA.** La fonction `_confiance` de `assistant/choisir.py` a été écrite avec l'aide de Claude (Claude Code). Son principe : Ollama renvoie, pour chaque jeton généré, sa log-probabilité et les 20 jetons les plus probables, calculés avant la contrainte du format. La fonction repère le premier jeton de la valeur de `formulaire`. Elle additionne ensuite la probabilité (exp du logprob) des jetons qui commencent une des réponses du prompt, puis renormalise pour que la somme fasse 1. Avec `think=True`, les logprobs incluent la réflexion : la fonction ne garde que les derniers jetons, ceux qui forment la réponse.
