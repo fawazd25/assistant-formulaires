@@ -10,13 +10,13 @@ Un modèle génère le jeton le plus probable à partir du texte précédent, sa
 
 **Question :** explique pourquoi deux modèles à 0,80 et 0,85 sur 20 documents ne prouvent pas que le second est meilleur.
 
-Sur seulement 20 documents, un écart de 0,05 (0,80 contre 0,85) correspond à la réussite d'un seul document supplémentaire. Or, nos 20 documents ne sont qu'un échantillon parmi tous les documents possibles : avec 20 autres exemples tout aussi valables, les scores fluctueraient naturellement. Pour un score de 0,80 sur 20 documents, l'écart-type du nombre de réussites vaut √(20 × 0,8 × 0,2) ≈ 1,8 document : le bruit dû à l'échantillonnage est donc plus grand que l'écart observé (le signal). Avec une marge d'erreur aussi large (un score de 0,80 sur 20 cas couvre en réalité une plage d'environ 0,60 à 0,95), les intervalles de performance des deux modèles se chevauchent largement, ce qui rend impossible de les départager. Le bootstrap permet de mesurer cette incertitude ; seul un jeu de test plus grand la réduirait.
+Sur 20 documents, un écart de 0,05 (0,80 contre 0,85) correspond à un seul document réussi en plus. Or nos 20 documents ne sont qu'un échantillon parmi tous les documents possibles : avec 20 autres exemples tout aussi valables, les scores changeraient. Pour un score de 0,80 sur 20 documents, l'écart-type du nombre de réussites vaut √(20 × 0,8 × 0,2) ≈ 1,8 document, donc le bruit dû à l'échantillonnage est plus grand que l'écart observé. Un score de 0,80 sur 20 cas couvre en réalité une plage d'environ 0,60 à 0,95 : les intervalles des deux modèles se chevauchent largement et on ne peut pas les départager. Le bootstrap permet de mesurer cette incertitude ; seul un jeu de test plus grand la réduirait.
 
 ## Séance 1 : le partage réglage / test
 
 **Question :** pourquoi fixer le partage avant de voir un seul résultat ?
 
-Le partage des données n'aide pas le modèle à mieux classer : il sert à mesurer honnêtement ses performances. Les phrases de réglage sont des exercices d'entraînement, sur lesquels on peut ajuster le prompt autant qu'on veut. Les phrases de test sont l'examen final. On ne les regarde qu'une fois, à la fin, pour savoir comment le prompt se comporte sur des phrases qui n'ont pas servi à le régler. Il faut donc fixer le partage et le commiter avant d'obtenir le moindre résultat. Si on voyait les prédictions avant de diviser les données, on risquerait, même sans le vouloir, de mettre les cas difficiles en réglage et les cas réussis en test. Le score final serait gonflé et la mesure faussée, ce qui est une forme de fuite de données. Le commit de `split.json`, antérieur à tout résultat, sert de preuve : n'importe qui peut vérifier dans l'historique Git que le partage n'a pas bougé après coup.
+Le partage des données sert à mesurer honnêtement les performances du modèle ; il ne l'aide pas à mieux classer. Les phrases de réglage sont des exercices d'entraînement, sur lesquels on peut ajuster le prompt autant qu'on veut. Les phrases de test sont l'examen final. On ne les regarde qu'une fois, à la fin, pour savoir comment le prompt se comporte sur des phrases qui n'ont pas servi à le régler. Il faut donc fixer le partage et le commiter avant d'obtenir le moindre résultat. Si on voyait les prédictions avant de diviser les données, on risquerait, même sans le vouloir, de mettre les cas difficiles en réglage et les cas réussis en test. Le score final serait gonflé et la mesure faussée, ce qui est une forme de fuite de données. Le commit de `split.json`, antérieur à tout résultat, sert de preuve : n'importe qui peut vérifier dans l'historique Git que le partage n'a pas bougé après coup.
 
 
 ## Séance 2 : choisir le formulaire (réglage, 10 phrases)
@@ -29,32 +29,71 @@ Mesuré avec `mesurer_choix.py` (température 0, latence médiane après un appe
 | qwen3:4b, `think=True` | 9/10 | 8,05 s |
 | llama3.2:3b | 9/10 | 0,35 s |
 
-Avec Qwen3, la réflexion multiplie la latence par environ 17 sans gagner une seule phrase sur le réglage. Les trois configurations ratent la même phrase, au04 (« Je déménage et j'ai payé le camion moi-même… ») : elles répondent `changement_adresse` avec une confiance proche de 1, alors que la phrase touche deux formulaires.
+Avec Qwen3, la réflexion multiplie la latence par environ 17 et ne fait gagner aucune phrase sur le réglage. Les trois configurations ratent la même phrase, au04 (« Je déménage et j'ai payé le camion moi-même… ») : elles répondent `changement_adresse` avec une confiance proche de 1, alors que la phrase touche deux formulaires.
 
-**Exercice : retirer « aucun » du Literal.** Sur au01 (la météo), les deux modèles mettent plus de 99 % de leur probabilité sur `aucun`, mais le format les force à choisir ailleurs : qwen3 prend `demande_acces` et llama3.2 prend `incident`, chacun avec une confiance quasi nulle. Sur au04, rien ne change : les modèles choisissaient déjà `changement_adresse`. Sans « aucun », le schéma oblige le modèle à donner une mauvaise réponse qui a l'air valide, et rien dans le JSON ne le signale. Seuls les logprobs le révèlent.
+Aucune réponse n'a été invalide, dans aucune configuration. `choisir` replie une réponse invalide sur `aucun`, mais `mesurer_choix.py` les compte à part et jamais comme justes.
 
-Aucune réponse invalide sur les trois configurations : `mesurer_choix.py` les compte à part et ne les compte jamais comme justes, même si `choisir` les replie sur `aucun`.
+### Exercice : retirer « aucun » du Literal
 
-**Confiance : logprobs plutôt qu'un champ `confiance`.** Je n'ai pas repris le champ `confiance` du guide dans `ChoixFormulaire`, parce qu'une confiance que le modèle déclare lui-même est un texte généré comme un autre, alors que les logprobs mesurent la probabilité qu'il donne réellement à chaque réponse.
+Sur au01 (la météo), les deux modèles mettent plus de 99 % de leur probabilité sur `aucun`, mais le format les oblige à choisir autre chose : qwen3 prend `demande_acces` et llama3.2 prend `incident`, chacun avec une confiance quasi nulle. Sur au04, rien ne change, puisque les modèles choisissaient déjà `changement_adresse`. Sans « aucun », le schéma force donc une mauvaise réponse qui a l'air valide. Rien dans le JSON ne le montre ; il faut regarder les logprobs pour le voir.
 
-**Aide d'une IA.** La fonction `_confiance` de `assistant/choisir.py` a été écrite avec l'aide de Claude (Claude Code). Son principe : Ollama renvoie, pour chaque jeton généré, sa log-probabilité et les 20 jetons les plus probables, calculés avant la contrainte du format. La fonction repère le premier jeton de la valeur de `formulaire`. Elle additionne ensuite la probabilité (exp du logprob) des jetons qui commencent une des réponses du prompt, puis renormalise pour que la somme fasse 1. Avec `think=True`, les logprobs incluent la réflexion : la fonction ne garde que les derniers jetons, ceux qui forment la réponse.
+### La confiance vient des logprobs
+
+Je n'ai pas repris le champ `confiance` du guide dans `ChoixFormulaire`. Une confiance que le modèle écrit lui-même est un texte généré comme les autres, alors que les logprobs donnent la probabilité qu'il attribue réellement à chaque réponse.
+
+La fonction `_confiance` de `assistant/choisir.py` a été écrite avec l'aide de Claude (Claude Code). Ollama renvoie, pour chaque jeton généré, sa log-probabilité et les 20 jetons les plus probables, calculés avant la contrainte du format. La fonction repère le premier jeton de la valeur de `formulaire`, additionne la probabilité (exp du logprob) des jetons qui commencent une des réponses du prompt, puis renormalise pour que la somme fasse 1. Avec `think=True`, les logprobs incluent aussi la réflexion, donc la fonction ne garde que les derniers jetons, ceux qui forment la réponse.
 
 ## Séance 3 : une date inventée que la règle ne voit pas
 
-J'ai cherché une phrase où le modèle invente une date (extraction minimale, température 0, `think=False` pour qwen3). Sur les phrases de réglage sans date (rb05 sans `date_depense`, da02 et da04 sans `date_fin`), les deux modèles mettent correctement `null`. J'ai donc écrit deux phrases à la main avec une date relative, hors du jeu de données.
+J'ai cherché une phrase où le modèle invente une date (extraction minimale, température 0, `think=False` pour qwen3). Sur les phrases de réglage sans date (rb05 sans `date_depense`, da02 et da04 sans `date_fin`), les deux modèles mettent correctement `null`. J'ai donc écrit à la main deux phrases avec une date relative, hors du jeu de données.
 
-Sur « J'ai payé 30 $ de taxi hier pour aller chez un client. Ana Silva », llama3.2:3b remplit `date_depense = "2024-01-01"`. La phrase ne permet pas de connaître la date (on ne sait pas quel jour est « hier »), donc cette date est inventée. Pourtant `verifier` ne renvoie aucun problème : `2024-01-01` est une date AAAA-MM-JJ valide.
+Sur « J'ai payé 30 $ de taxi hier pour aller chez un client. Ana Silva », llama3.2:3b remplit `date_depense = "2024-01-01"`. On ne sait pas quel jour est « hier », donc cette date est inventée. Pourtant `verifier` ne signale rien, puisque `2024-01-01` est une date AAAA-MM-JJ valide.
 
-**Limite importante : une règle vérifie un format, pas une vérité.** Une hallucination bien formée passe toutes les règles. C'est le même piège que le code postal inventé de la séance 1. Seule l'évaluation contre les valeurs attendues (le champ devait être `null`) la détecte.
+C'est la limite des règles : elles vérifient un format, pas une vérité, et une hallucination bien formée les passe toutes. On retrouve le piège du code postal inventé de la séance 1. Seule la comparaison avec la valeur attendue (ici `null`) détecte l'erreur.
 
-Autre observation : sur « La semaine dernière, une étagère est tombée… », qwen3:4b a renvoyé la chaîne `"null"` au lieu de la valeur `null`. Ici, la règle la rattrape, parce que `"null"` n'est pas une date valide : une erreur mal formée est facile à attraper, une erreur bien formée ne l'est pas.
+Sur « La semaine dernière, une étagère est tombée… », qwen3:4b a renvoyé la chaîne `"null"` au lieu de la valeur `null`. Cette fois la règle l'attrape, parce que `"null"` n'est pas une date valide.
 
 ## Séance 4 : lire des PDF
 
 ### Partage réglage / test des 20 PDF (fixé le 2026-12-20, avant toute extraction)
 
-Je mets une petite part en réglage : 5 PDF sur 20, dans `donnees/pdf/split.json`. Le réglage contient le premier PDF normal de chaque formulaire (f01, f05, f09, f12) et f16, le PDF à deux colonnes de l'exercice. Les 15 autres vont en test, dont 4 des 5 PDF difficiles (f17 à f20). J'ai suivi une règle fixe plutôt qu'un tirage : aucun résultat n'existait, donc rien ne pouvait influencer le choix.
+Je mets 5 PDF sur 20 en réglage, dans `donnees/pdf/split.json` : le premier PDF normal de chaque formulaire (f01, f05, f09, f12) et f16, le PDF à deux colonnes de l'exercice. Les 15 autres vont en test, dont 4 des 5 PDF difficiles (f17 à f20). Comme aucun résultat n'existait encore, une règle fixe suffisait ; je n'ai pas fait de tirage.
 
-Pourquoi ne pas tout mettre en test : l'exercice oblige à lancer l'extraction sur f16 et à regarder le résultat, donc f16 ne peut plus servir d'examen. Et les PDF n'ont pas la même forme que les phrases (« Libellé : valeur »), donc il faut quelques exemples pour régler le prompt sur ce format. Le prix : il ne reste que 15 PDF en test, donc des intervalles de confiance larges (voir la section 1.4).
+Je n'ai pas tout mis en test pour deux raisons. L'exercice oblige à lancer l'extraction sur f16 et à regarder le résultat, donc f16 ne peut plus servir d'examen. Et les PDF n'ont pas la même forme que les phrases (« Libellé : valeur »), donc il faut quelques exemples pour régler le prompt sur ce format. En contrepartie, il ne reste que 15 PDF en test, et les intervalles de confiance seront larges (voir la section 1.4).
 
-Honnêteté : à la date du partage, aucun modèle n'avait vu les 20 PDF. J'avais seulement lu leur texte avec `get_text` pour vérifier la génération, et l'essai de bout en bout de la séance 3 portait sur un autre PDF, créé à part.
+À la date du partage, aucun modèle n'avait vu les 20 PDF. J'avais seulement lu leur texte avec `get_text` pour vérifier la génération, et l'essai de bout en bout de la séance 3 portait sur un autre PDF, créé à part.
+
+### Exercice : f16, deux colonnes (extraction lancée le 2026-12-20 à 16 h 34, après le commit du partage)
+
+Dans f16, les valeurs sont à gauche et les libellés à droite. Le texte extrait par `get_text` donne d'abord les quatre valeurs, puis les quatre libellés, et la ligne « Libellé : valeur » disparaît.
+
+Les deux modèles choisissent quand même `changement_adresse` et retrouvent les quatre valeurs (nom, adresse, code postal, date). Ils n'ont pas besoin des libellés, parce que chaque valeur se reconnaît à sa forme : un code postal ne ressemble pas à une date. f16 est donc plus facile qu'il n'en a l'air.
+
+Pour le vérifier, j'ai fait une variante hors du jeu de données avec deux adresses, où seul l'ordre des libellés dit laquelle est l'ancienne. qwen3:4b inverse l'ancienne et la nouvelle adresse ; llama3.2:3b les met dans le bon ordre, peut-être par chance. Quand deux valeurs ont la même forme, la mise en page perdue emporte l'information avec elle, et la réponse fausse reste bien formée, donc aucune règle ne la signale.
+
+Sur f16, llama3.2:3b renvoie aussi le texte `"null"` pour `ancienne_adresse` et `telephone`, malgré la consigne du prompt. Aucune règle ne vérifie un champ texte, il faudra donc convertir `"null"` en `null` après l'extraction.
+
+### Pourquoi le texte d'un PDF est une reconstruction
+
+Un PDF contient des instructions de dessin : « place tel glyphe à telle position, avec telle police ». On n'y trouve ni lignes, ni paragraphes, ni colonnes, ni lien entre un libellé et sa valeur. `get_text` reconstruit le texte : il regroupe les glyphes proches en mots et en lignes, puis ordonne les blocs selon des heuristiques. Avec une mise en page inhabituelle, l'ordre de lecture peut changer, comme dans f16 où les valeurs et les libellés se retrouvent séparés. La reconstruction dépend aussi de la table qui relie chaque glyphe à un caractère : en générant les PDF, le tiret « — » est ressorti en « · ». Le modèle reçoit donc un texte déjà interprété, et une erreur peut apparaître avant même qu'il intervienne.
+
+### Du PDF aux champs, sur les 5 PDF de réglage (2026-12-20)
+
+`mesurer_pdf.py` lit le texte avec PyMuPDF (`texte_pdf`), choisit le formulaire, extrait les champs et applique les règles. Comme `mesurer_choix.py`, il refuse les PDF de test.
+
+| Modèle | Choix justes | Champs justes | Extractions invalides | Latence médiane par PDF |
+|---|---|---|---|---|
+| qwen3:4b, `think=False` | 5/5 | 30/30 | 0 | 2,37 s |
+| llama3.2:3b | 5/5 | 26/30 | 0 | 2,00 s |
+
+llama3.2 fait 4 erreurs. Trois fois, il écrit le texte `"null"` au lieu de `null`, et la règle n'attrape que celui de `date_fin`, parce que c'est une date. La quatrième est une description sans son point final : ma comparaison exacte est trop stricte pour un champ texte libre. Il faudra normaliser avant de comparer (espaces, ponctuation finale), sinon la mesure sous-estime le modèle.
+
+### Facultatif : OCR sur 3 PDF
+
+J'ai utilisé l'OCR intégré à macOS (framework Vision, petit script Swift) sur f01, f12 et f16, convertis en image avec `get_pixmap`.
+
+- À 150 dpi, le texte est identique à celui de `get_text` pour les trois PDF.
+- À 72 dpi, f01 et f12 restent identiques, mais les libellés de f16 se dégradent (« Nouvelle acresse », flèches lues « ¿• » ou « < ») ; la similarité tombe à 0,965.
+- Sur le texte OCR, l'extraction de qwen3:4b reste juste (6/6) dans les six cas.
+
+L'écart est faible parce que mes images sont générées : nettes, droites et sans bruit. Un vrai scan, avec un papier penché, des taches ou de l'écriture à la main, ferait bien plus d'erreurs. Une erreur d'OCR sur un chiffre de code postal ou de montant donnerait en plus une valeur bien formée, que les règles laisseraient passer.

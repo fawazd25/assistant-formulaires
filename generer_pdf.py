@@ -10,6 +10,7 @@ donnees/pdf/verite.json.
     python generer_pdf.py
 """
 import json
+from functools import partial
 from pathlib import Path
 
 import pymupdf
@@ -103,10 +104,11 @@ NORMAUX = [
 ]
 
 
-def pdf_normal(page, formulaire: str, valeurs: dict) -> None:
+def pdf_normal(page, formulaire: str, valeurs: dict):
     lignes = [titre(formulaire), ""]
     lignes += [f"{LIBELLES[c]} : {affiche(c, valeurs[c])}" for c in champs(formulaire) if c in valeurs]
     page.insert_text((72, 72), "\n".join(lignes), fontsize=11)
+    return formulaire, valeurs, None
 
 
 # --- 5 PDF difficiles --------------------------------------------------------
@@ -186,7 +188,7 @@ def main():
                                "valeurs": complet, "difficulte": difficulte}
 
     for numero, (formulaire, valeurs) in enumerate(NORMAUX, start=1):
-        enregistrer(numero, lambda page, f=formulaire, v=valeurs: (pdf_normal(page, f, v), (f, v, None))[1])
+        enregistrer(numero, partial(pdf_normal, formulaire=formulaire, valeurs=valeurs))
     for numero, construire in enumerate(DIFFICILES, start=len(NORMAUX) + 1):
         enregistrer(numero, construire)
 
