@@ -1,0 +1,62 @@
+"""Étape 2 : extraire les champs d'un formulaire à partir d'un texte.
+
+Le texte peut venir d'une phrase ou d'un PDF (assistant.pdf.texte_pdf).
+Le modèle propose ; les règles (assistant.regles) décident ensuite.
+"""
+import json
+from pathlib import Path
+
+import ollama
+from pydantic import BaseModel, ValidationError
+
+from assistant.schemas import CHAMPS_PAR_FORMULAIRE
+
+DOSSIER_FORMULAIRES = Path(__file__).resolve().parent.parent / "formulaires"
+MODELE_PAR_DEFAUT = "qwen3:4b"
+
+
+def construire_prompt_systeme(nom_formulaire: str) -> str:
+    """Construit le prompt à partir du JSON du formulaire : il suit ses modifications."""
+    formulaire = json.loads((DOSSIER_FORMULAIRES / f"{nom_formulaire}.json").read_text(encoding="utf-8"))
+    lignes = []
+    for champ in formulaire["champs"]:
+        precisions = []
+        if "format" in champ:
+            precisions.append(f"format {champ['format']}")
+        if "valeurs" in champ:
+            precisions.append("valeurs possibles : " + ", ".join(champ["valeurs"]))
+        lignes.append(f"- {champ['nom']}" + (f" ({' ; '.join(precisions)})" if precisions else ""))
+    return (
+        f"Tu remplis le formulaire « {formulaire['titre']} » à partir du texte de l'utilisateur.\n"
+        "Champs :\n" + "\n".join(lignes) + "\n"
+        "Recopie seulement ce que dit le texte, sans rien deviner. Si une information est "
+        "absente ou impossible à déterminer, mets null (la valeur null, pas le texte \"null\"). "
+        "Réponds uniquement en JSON."
+    )
+
+
+def extraire(
+    texte: str, nom_formulaire: str, modele: str = MODELE_PAR_DEFAUT, think: bool | None = None
+) -> tuple[BaseModel, bool]:
+    """Renvoie (champs, valide).
+
+    valide : False si la réponse du modèle ne respectait pas la classe du
+    formulaire. Ne lève jamais d'exception sur la réponse du modèle : une
+    réponse invalide donne tous les champs à null, avec valide=False pour
+    que l'évaluation ne la compte pas comme juste.
+    """
+    classe = CHAMPS_PAR_FORMULAIRE[nom_formulaire]
+    reponse = ollama.chat(
+        model=modele,
+        messages=[
+            {"role": "system", "content": construire_prompt_systeme(nom_formulaire)},
+            {"role": "user", "content": texte},
+        ],
+        format=classe.model_json_schema(),
+        think=think,
+        options={"temperature": 0},
+    )
+    try:
+        return classe.model_validate_json(reponse.message.content), True
+    except ValidationError:
+        return classe(), False
