@@ -4,14 +4,16 @@ verifier() ne lève jamais d'exception sur le contenu : chaque problème
 devient un message dans la liste renvoyée.
 """
 import json
+import math
 import re
 from datetime import date
 from pathlib import Path
 
 DOSSIER_FORMULAIRES = Path(__file__).resolve().parent.parent / "formulaires"
 
-MOTIF_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-MOTIF_CODE_POSTAL = re.compile(r"^[A-Z]\d[A-Z] \d[A-Z]\d$")
+# Utilisés avec fullmatch : « $ » seul accepterait un retour à la ligne final
+MOTIF_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
+MOTIF_CODE_POSTAL = re.compile(r"[A-Z]\d[A-Z] \d[A-Z]\d")
 
 
 def charger_formulaire(nom: str) -> dict:
@@ -19,14 +21,25 @@ def charger_formulaire(nom: str) -> dict:
         return json.load(f)
 
 
-def _date_valide(valeur) -> bool:
-    if not isinstance(valeur, str) or not MOTIF_DATE.match(valeur):
+def date_valide(valeur) -> bool:
+    if not isinstance(valeur, str) or not MOTIF_DATE.fullmatch(valeur):
         return False
     try:
         date.fromisoformat(valeur)  # refuse aussi 2027-02-30
         return True
     except ValueError:
         return False
+
+
+def code_postal_valide(valeur) -> bool:
+    return isinstance(valeur, str) and MOTIF_CODE_POSTAL.fullmatch(valeur) is not None
+
+
+def montant_valide(valeur) -> bool:
+    # bool est un sous-type de int en Python : True vaudrait 1 $
+    if isinstance(valeur, bool) or not isinstance(valeur, (int, float)):
+        return False
+    return math.isfinite(valeur) and valeur > 0
 
 
 def verifier(nom_formulaire: str, valeurs: dict) -> list[str]:
@@ -44,22 +57,18 @@ def verifier(nom_formulaire: str, valeurs: dict) -> list[str]:
         if valeur is None:
             continue
 
-        if champ["type"] == "date" and not _date_valide(valeur):
+        if champ["type"] == "date" and not date_valide(valeur):
             problemes.append(f"{nom} : « {valeur} » n'est pas une date AAAA-MM-JJ valide")
-        elif champ["type"] == "code_postal" and not (
-            isinstance(valeur, str) and MOTIF_CODE_POSTAL.match(valeur)
-        ):
+        elif champ["type"] == "code_postal" and not code_postal_valide(valeur):
             problemes.append(f"{nom} : « {valeur} » ne respecte pas le format A1A 1A1")
-        elif champ["type"] == "montant" and not (
-            isinstance(valeur, (int, float)) and valeur > 0
-        ):
+        elif champ["type"] == "montant" and not montant_valide(valeur):
             problemes.append(f"{nom} : {valeur} n'est pas un montant positif")
 
         # Ordre des dates, ex. date_fin après date_debut
         reference = champ.get("apres")
         if reference:
             valeur_ref = valeurs.get(reference)
-            if _date_valide(valeur) and _date_valide(valeur_ref) and valeur <= valeur_ref:
+            if date_valide(valeur) and date_valide(valeur_ref) and valeur <= valeur_ref:
                 problemes.append(f"{nom} ({valeur}) doit être après {reference} ({valeur_ref})")
 
     return problemes
