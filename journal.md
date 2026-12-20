@@ -97,3 +97,8 @@ J'ai utilisé l'OCR intégré à macOS (framework Vision, petit script Swift) su
 - Sur le texte OCR, l'extraction de qwen3:4b reste juste (6/6) dans les six cas.
 
 L'écart est faible parce que mes images sont générées : nettes, droites et sans bruit. Un vrai scan, avec un papier penché, des taches ou de l'écriture à la main, ferait bien plus d'erreurs. Une erreur d'OCR sur un chiffre de code postal ou de montant donnerait en plus une valeur bien formée, que les règles laisseraient passer.
+
+## À faire à la séance 5
+
+- Après l'extraction, convertir la chaîne `"null"` en `null` : llama3.2 la produit souvent (f05, f16), et sans cette conversion `evaluer.py` comptera comme présentes des valeurs absentes.
+- Avant de comparer, normaliser les champs texte (espaces, retours à la ligne, ponctuation finale) : sinon `evaluer.py` comptera comme fausses des extractions justes, comme la description de f09 sans son point final.
