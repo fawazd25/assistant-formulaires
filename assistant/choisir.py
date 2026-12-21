@@ -77,7 +77,7 @@ def _confiance(reponse, choix: str) -> dict[str, float] | None:
 
 
 def choisir_avec_confiance(
-    phrase: str, modele: str = MODELE_PAR_DEFAUT, think: bool | None = None
+    phrase: str, modele: str = MODELE_PAR_DEFAUT, think: bool | None = None, appeler=None
 ) -> tuple[ChoixFormulaire, dict[str, float] | None, bool]:
     """Renvoie (choix, confiance, valide).
 
@@ -86,8 +86,9 @@ def choisir_avec_confiance(
     Ne lève jamais d'exception : une réponse invalide devient « aucun »
     (repli pour l'API), mais valide=False permet à l'évaluation de ne pas
     la compter comme juste.
+    appeler : remplace ollama.chat (par exemple Cache.chat), même signature.
     """
-    reponse = ollama.chat(
+    reponse = (appeler or ollama.chat)(
         model=modele,
         messages=[
             {"role": "system", "content": PROMPT_SYSTEME},
