@@ -153,7 +153,7 @@ Un petit modèle suffit pour recopier des valeurs présentes dans le texte : les
 
 ### Analyse d'erreurs du test (2026-12-21)
 
-Le test a été lancé une seule fois, après le commit de la mesure figée. Les 77 erreurs sont classées dans `resultats/erreurs_test.csv` (colonne `categorie`) et détaillées dans `resultats/analyse_erreurs.md`. La proposition de classement a été préparée avec l'aide de Claude (Claude Code).
+Le test a été lancé une seule fois, après le commit de la mesure figée. Les 77 erreurs sont classées dans `resultats/erreurs_test.csv` (colonne `categorie`) et détaillées dans `resultats/analyse_erreurs.md`. La proposition de classement a été préparée avec l'aide de Claude (Claude Code). J'ai relu les 77 lignes et je n'ai fait aucune correction.
 
 **Question :** quelle est la catégorie d'erreur la plus fréquente, et que changerais-tu en premier ?
 

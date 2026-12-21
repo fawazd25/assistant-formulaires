@@ -2,7 +2,7 @@
 
 Les erreurs viennent de `resultats/erreurs_test.csv`, produit par le lancement unique de `evaluer.py --test` le 2026-12-21. Chaque erreur est classée dans la colonne `categorie`. Les numéros ci-dessous suivent l'ordre des lignes du CSV (1 = première erreur). Dans le CSV, `None` et la chaîne vide s'écrivent pareil : une case vide dans `attendu` ou `obtenu` veut dire `null`.
 
-La proposition de classement a été préparée avec l'aide de Claude (Claude Code).
+La proposition de classement a été préparée avec l'aide de Claude (Claude Code). J'ai relu les 77 lignes et je n'ai fait aucune correction.
 
 ## Catégories
 
