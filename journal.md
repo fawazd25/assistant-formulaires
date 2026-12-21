@@ -98,11 +98,6 @@ J'ai utilisé l'OCR intégré à macOS (framework Vision, petit script Swift) su
 
 L'écart est faible parce que mes images sont générées : nettes, droites et sans bruit. Un vrai scan, avec un papier penché, des taches ou de l'écriture à la main, ferait bien plus d'erreurs. Une erreur d'OCR sur un chiffre de code postal ou de montant donnerait en plus une valeur bien formée, que les règles laisseraient passer.
 
-## À faire à la séance 5
-
-- Après l'extraction, convertir la chaîne `"null"` en `null` : llama3.2 la produit souvent (f05, f16), et sans cette conversion `evaluer.py` comptera comme présentes des valeurs absentes.
-- Avant de comparer, normaliser les champs texte (espaces, retours à la ligne, ponctuation finale) : sinon `evaluer.py` comptera comme fausses des extractions justes, comme la description de f09 sans son point final.
-
 ## Séance 5 : mesurer
 
 ### Vérité terrain : six valeurs paraphrasées (corrigé le 2026-12-21, avant le test)
@@ -110,3 +105,28 @@ L'écart est faible parce que mes images sont générées : nettes, droites et s
 La convention de la vérité dit que le texte libre est recopié tel qu'il est écrit dans la phrase. En écrivant les phrases, j'ai pourtant paraphrasé six valeurs : `motif` de rb01 et rb07, `description` de in02, in04, in05 et in06 (quatre en test, deux en réglage). Avec une comparaison exacte, les quatre champs de test auraient été comptés faux quel que soit le modèle.
 
 Je les ai repérées en comparant chaque valeur texte de la vérité à sa phrase, sans regarder aucune prédiction. Chaque valeur est remplacée par le plus court passage de la phrase qui garde le sens de l'ancienne valeur, quitte à y laisser une date ou un lieu (in04 : « Une vitre de la cafétéria a été brisée » ; in06 : « qqun a glisser sur le plancher mouiller », avec ses fautes). Les PDF ne sont pas concernés : leurs valeurs y sont imprimées telles quelles.
+
+### Comment `evaluer.py` compare
+
+La comparaison est exacte, après une normalisation qui ne touche que le texte libre : les espaces, les retours à la ligne et la ponctuation finale ne comptent pas. Une date, un code postal, un montant ou un choix est comparé tel quel, donc « h2v 4e7 » au lieu de « H2V 4E7 » reste une erreur. Le texte `"null"` est converti en `null` dès l'extraction (`extraire.py`), comme prévu à la fin de la séance 4.
+
+J'ai écarté une comparaison souple (un texte juste si l'un contient l'autre), parce qu'elle compterait juste « 12 av du Parc » alors que la ville manque. Les différences de découpage comme « Atlas » contre « serveur Atlas » iront dans une catégorie « équivalent » de l'analyse d'erreurs, sans changer la règle de mesure. Pour la même raison, `evaluer.py` publie l'exactitude à part pour les champs structurés (dates, codes postaux, montants, choix, nom) et pour le texte libre, dont la valeur dépend du découpage.
+
+### Réglage du prompt d'extraction (10 phrases et 5 PDF de réglage, 2026-12-21)
+
+Sur le réglage, trois vraies erreurs revenaient : qwen3:4b mettait toute la phrase dans `nom_complet` quand aucun nom n'était donné (ca05, rb05), les deux modèles devinaient `gravite`, `categorie` et `niveau_acces`, et llama3.2:3b recopiait l'exemple de format `A1A 1A1` comme code postal (ca05). J'ai changé le prompt en trois points : `null` si aucun nom de personne n'est donné, un champ à valeurs possibles seulement si le texte dit la valeur, et le format du code postal décrit en mots plutôt que par un exemple (aussi dans `formulaires/changement_adresse.json` et `schemas.py`).
+
+Une première version mettait la consigne sur les champs à choix dans les règles générales : le nom et le code postal étaient corrigés, mais les modèles devinaient toujours la gravité. La version gardée répète « null si le texte ne le dit pas explicitement » sur la ligne de chaque champ à choix. Je me suis arrêté là pour ne pas ajuster le prompt à 10 phrases.
+
+Sur les 10 phrases de réglage, avant et après (vérité déjà corrigée) :
+
+| Modèle | Prompt | Exactitude par champ | Hallucination | Documents à corriger |
+|---|---|---|---|---|
+| qwen3:4b | séance 3 | 0,81 | 0,44 | 9/10 |
+| qwen3:4b | 1re version | 0,84 | 0,31 | 7/10 |
+| qwen3:4b | gardé | 0,78 | 0,19 | 7/10 |
+| llama3.2:3b | séance 3 | 0,75 | 0,31 | 8/10 |
+| llama3.2:3b | 1re version | 0,75 | 0,31 | 8/10 |
+| llama3.2:3b | gardé | 0,78 | 0,31 | 8/10 |
+
+Pour qwen3, l'hallucination baisse nettement, surtout grâce au nom et à la gravité. L'exactitude baisse un peu, parce qu'il recopie des justifications et des descriptions plus longues que la vérité et qu'il répond maintenant `blesses = non` pour in02, où un collègue s'est fait mal. Pour llama3.2, le code postal inventé disparaît, mais il invente maintenant une date sur rb05 (`2023-12-31`, que la règle ne voit pas) et une ancienne adresse sur f16. Sur 10 phrases, tous ces écarts restent dans la marge du bootstrap : je ne peux pas dire que le prompt gardé est meilleur, seulement que les erreurs visées ont surtout disparu chez qwen3. Les PDF de réglage restent justes à 100 % pour qwen3.

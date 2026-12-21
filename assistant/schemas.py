@@ -17,7 +17,7 @@ class ChoixFormulaire(BaseModel):
 class ChampsAdresse(BaseModel):
     nom_complet: Optional[str] = Field(None, description="null si absent du texte")
     nouvelle_adresse: Optional[str] = Field(None, description="null si absente du texte")
-    code_postal: Optional[str] = Field(None, description="Format A1A 1A1, null si absent")
+    code_postal: Optional[str] = Field(None, description="Lettre, chiffre, lettre, une espace, chiffre, lettre, chiffre (majuscules), null si absent")
     date_effet: Optional[str] = Field(None, description="AAAA-MM-JJ, null si absente")
     ancienne_adresse: Optional[str] = Field(None, description="null si absente du texte")
     telephone: Optional[str] = Field(None, description="null si absent du texte")

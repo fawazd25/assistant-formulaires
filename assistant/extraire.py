@@ -24,19 +24,46 @@ def construire_prompt_systeme(nom_formulaire: str) -> str:
         if "format" in champ:
             precisions.append(f"format {champ['format']}")
         if "valeurs" in champ:
-            precisions.append("valeurs possibles : " + ", ".join(champ["valeurs"]))
+            precisions.append(
+                "valeurs possibles : " + ", ".join(champ["valeurs"]) + " ; null si le texte ne le dit pas explicitement"
+            )
         lignes.append(f"- {champ['nom']}" + (f" ({' ; '.join(precisions)})" if precisions else ""))
+    a_choix = [champ["nom"] for champ in formulaire["champs"] if "valeurs" in champ]
+    regles = ["Recopie seulement ce que dit le texte, sans rien deviner."]
+    if any(champ["nom"] == "nom_complet" for champ in formulaire["champs"]):
+        regles.append(
+            "nom_complet : le nom d'une personne, écrit dans le texte. Si aucun nom de personne "
+            "n'est donné, mets null ; n'y mets jamais une phrase du texte."
+        )
+    if a_choix:
+        regles.append(
+            f"{', '.join(a_choix)} : ne remplis ce champ que si le texte dit explicitement la valeur "
+            "(ou un synonyme évident). Ne la déduis jamais du reste du texte ; sinon mets null."
+        )
+    regles.append(
+        "Si une information est absente ou impossible à déterminer, mets null "
+        "(la valeur null, pas le texte \"null\")."
+    )
     return (
         f"Tu remplis le formulaire « {formulaire['titre']} » à partir du texte de l'utilisateur.\n"
         "Champs :\n" + "\n".join(lignes) + "\n"
-        "Recopie seulement ce que dit le texte, sans rien deviner. Si une information est "
-        "absente ou impossible à déterminer, mets null (la valeur null, pas le texte \"null\"). "
+        "Règles :\n" + "\n".join(f"- {r}" for r in regles) + "\n"
         "Réponds uniquement en JSON."
     )
 
 
+def _null_en_texte_vers_none(champs: BaseModel) -> BaseModel:
+    """Le modèle écrit parfois le texte "null" malgré la consigne : c'est une absence."""
+    corrections = {
+        nom: None
+        for nom, valeur in champs.model_dump().items()
+        if isinstance(valeur, str) and valeur.strip().lower() == "null"
+    }
+    return champs.model_copy(update=corrections)
+
+
 def extraire(
-    texte: str, nom_formulaire: str, modele: str = MODELE_PAR_DEFAUT, think: bool | None = None
+    texte: str, nom_formulaire: str, modele: str = MODELE_PAR_DEFAUT, think: bool | None = None, appeler=None
 ) -> tuple[BaseModel, bool]:
     """Renvoie (champs, valide).
 
@@ -44,9 +71,11 @@ def extraire(
     formulaire. Ne lève jamais d'exception sur la réponse du modèle : une
     réponse invalide donne tous les champs à null, avec valide=False pour
     que l'évaluation ne la compte pas comme juste.
+    Le texte "null" est converti en vraie valeur null.
+    appeler : remplace ollama.chat (par exemple Cache.chat), même signature.
     """
     classe = CHAMPS_PAR_FORMULAIRE[nom_formulaire]
-    reponse = ollama.chat(
+    reponse = (appeler or ollama.chat)(
         model=modele,
         messages=[
             {"role": "system", "content": construire_prompt_systeme(nom_formulaire)},
@@ -57,6 +86,6 @@ def extraire(
         options={"temperature": 0},
     )
     try:
-        return classe.model_validate_json(reponse.message.content), True
+        return _null_en_texte_vers_none(classe.model_validate_json(reponse.message.content)), True
     except ValidationError:
         return classe(), False

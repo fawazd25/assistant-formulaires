@@ -48,3 +48,24 @@ def test_prompt_donne_formats_et_valeurs():
     prompt = ex.construire_prompt_systeme("demande_acces")
     assert "AAAA-MM-JJ" in prompt
     assert "lecture, ecriture, administrateur" in prompt
+
+
+def test_texte_null_devient_none():
+    with repondre('{"nom_complet": "Ana Silva", "motif": "null", "numero_facture": " NULL ", "date_depense": null}'):
+        champs, valide = ex.extraire("texte", "remboursement")
+    assert valide is True
+    assert champs.nom_complet == "Ana Silva"
+    assert champs.motif is None and champs.numero_facture is None
+
+
+def test_appeler_remplace_ollama_chat():
+    appels = []
+
+    def faux_chat(**requete):
+        appels.append(requete)
+        return SimpleNamespace(message=SimpleNamespace(content='{"lieu": "Atelier"}'))
+
+    with repondre("{}") as ollama_chat:
+        champs, _ = ex.extraire("texte", "incident", appeler=faux_chat)
+    assert champs.lieu == "Atelier" and len(appels) == 1
+    ollama_chat.assert_not_called()

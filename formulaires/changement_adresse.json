@@ -5,7 +5,7 @@
   "champs": [
     {"nom": "nom_complet", "type": "texte", "obligatoire": true, "question": "Quel est votre nom complet ?"},
     {"nom": "nouvelle_adresse", "type": "texte", "obligatoire": true, "question": "Quelle est votre nouvelle adresse ?"},
-    {"nom": "code_postal", "type": "code_postal", "obligatoire": true, "format": "A1A 1A1", "question": "Quel est le code postal de votre nouvelle adresse ?"},
+    {"nom": "code_postal", "type": "code_postal", "obligatoire": true, "format": "lettre, chiffre, lettre, une espace, chiffre, lettre, chiffre, lettres en majuscules", "question": "Quel est le code postal de votre nouvelle adresse ?"},
     {"nom": "date_effet", "type": "date", "obligatoire": true, "format": "AAAA-MM-JJ", "question": "À partir de quelle date la nouvelle adresse s'applique-t-elle ?"},
     {"nom": "ancienne_adresse", "type": "texte", "obligatoire": false},
     {"nom": "telephone", "type": "texte", "obligatoire": false}
