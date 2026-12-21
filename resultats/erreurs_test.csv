@@ -1,97 +1,97 @@
 modele,corpus,id,champ,attendu,obtenu,regles,categorie,texte
-qwen3:4b,phrases,ca01,nouvelle_adresse,"245 rue des Érables, Québec","245 rue des Érables, Québec, G1R 2K5",,,"Bonjour, je m'appelle Léa Tremblay. Je déménage au 245 rue des Érables, Québec, G1R 2K5, à partir du 1er février 2027."
-qwen3:4b,phrases,ca04,nouvelle_adresse,"33 rue Principale, Gatineau","33 rue Principale, Gatineau, J8X 1B4",,,"Je m'appelle Karim Benali, j'ai changé d'adresse : 33 rue Principale, Gatineau, J8X 1B4. Vous pouvez me joindre au 819-555-0142."
-qwen3:4b,phrases,ca08,nouvelle_adresse,"18 rue Notre-Dame, Trois-Rivières","18 rue Notre-Dame, Trois-Rivières g9a4z3",code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
-qwen3:4b,phrases,ca08,code_postal,G9A 4Z3,g9a4z3,code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
-qwen3:4b,phrases,da01,justification,préparer l'audit annuel,pour préparer l'audit annuel,,,"Bonjour, je m'appelle Chloé Bergeron et j'ai besoin d'un accès en lecture au système de paie du 1er février 2027 au 31 mars 2027 pour préparer l'audit annuel."
-qwen3:4b,phrases,da03,justification,stage de recherche,Pour le stage de recherche,,,"Pour le stage de recherche : accès écriture, base de données Orion, début 2027-01-15. Demandé par Yasmine Haddad."
-qwen3:4b,phrases,da06,justification,un projet d'analyse,pour un projet d'analyse,date_fin (2027-04-01) doit être après date_debut (2027-04-30),,"Je demande un accès en lecture à l'entrepôt de données Nova du 30 avril 2027 au 1er avril 2027, pour un projet d'analyse. Rémi Fournier"
-qwen3:4b,phrases,da07,systeme,logiciel Orion,Orion,,,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
-qwen3:4b,phrases,da07,justification,continuer mes saisies,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies.",,,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
-qwen3:4b,phrases,da08,systeme,systeme Vega,Vega,,,"bjr, acces lecture au systeme Vega svp, du 2027-02-01 au 2027-02-28, pr verifier les factures. merci, Ana Pires"
-qwen3:4b,phrases,da08,justification,verifier les factures,pr verifier les factures,,,"bjr, acces lecture au systeme Vega svp, du 2027-02-01 au 2027-02-28, pr verifier les factures. merci, Ana Pires"
-qwen3:4b,phrases,da09,justification,,Comment je fais pour demander un accès ?,,,Comment je fais pour demander un accès ?
-qwen3:4b,phrases,in01,description,une fuite d'eau a inondé la salle de réunion,une fuite d'eau a inondé la salle de réunion B du 3e étage,,,"Je m'appelle Nicolas Lefebvre. Le 14 janvier 2027, une fuite d'eau a inondé la salle de réunion B du 3e étage. Personne n'a été blessé, gravité moyenne."
-qwen3:4b,phrases,in03,description,Incendie d'une palette de cartons,incendie d'une palette de cartons,,,Gravité : élevée. Lieu : entrepôt nord. Incendie d'une palette de cartons. Date : 2027-03-09. Blessés : non. Déclarant : Antoine Leclerc.
-qwen3:4b,phrases,in04,description,Une vitre de la cafétéria a été brisée,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui.",,,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
-qwen3:4b,phrases,in07,description,un ordinateur portable a été volé,un ordinateur portable a été volé dans mon bureau 204,,,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
-qwen3:4b,phrases,in08,description,un produit chimique s'est renversé,un produit chimique s'est renversé et deux personnes ont été blessées,,,"Le 25 février 2027, au laboratoire 3, un produit chimique s'est renversé et deux personnes ont été blessées. Gravité élevée. Déclaré par Vincent Roussel."
-qwen3:4b,phrases,in09,description,,Je dois déclarer un incident.,,,Je dois déclarer un incident.
-qwen3:4b,phrases,rb01,motif,taxi le 12 janvier 2027 pour une visite client,visite client,,,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
-qwen3:4b,phrases,rb01,categorie,,transport,,,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
-qwen3:4b,phrases,rb04,categorie,,materiel,,,"Je souhaite me faire rembourser l'achat d'un clavier pour le bureau, acheté le 5 janvier 2027. Merci, Simon Lavoie."
-qwen3:4b,phrases,rb06,categorie,,autre,,,Pouvez-vous me rembourser les cinquante dollars que j'ai avancés pour le gâteau d'anniversaire de l'équipe le 18 février 2027 ? Inès Moreau
-qwen3:4b,phrases,rb07,motif,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un","J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $",,,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
-qwen3:4b,phrases,rb07,categorie,,materiel,,,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
-qwen3:4b,phrases,rb08,montant,66.69,58.0,,,"Repas client le 22 janvier 2027 : 58 $ avant taxes, 66,69 $ au total, c'est le total que je réclame. Facture R-889. Paul Gauthier"
-qwen3:4b,phrases,rb08,categorie,,repas,,,"Repas client le 22 janvier 2027 : 58 $ avant taxes, 66,69 $ au total, c'est le total que je réclame. Facture R-889. Paul Gauthier"
-llama3.2:3b,phrases,ca06,nouvelle_adresse,"150 Elm Street, Ottawa",150 Elm Street,,,"Hi, this is Emily Clarke. I'm moving to 150 Elm Street, Ottawa, K1N 5T5 on May 3, 2027."
-llama3.2:3b,phrases,ca08,nouvelle_adresse,"18 rue Notre-Dame, Trois-Rivières",18 rue Notre-Dame,code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
-llama3.2:3b,phrases,ca08,code_postal,G9A 4Z3,g9a4z3,code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
-llama3.2:3b,phrases,da03,justification,stage de recherche,,,,"Pour le stage de recherche : accès écriture, base de données Orion, début 2027-01-15. Demandé par Yasmine Haddad."
-llama3.2:3b,phrases,da05,date_debut,,AAAA-MM-JJ,date_debut : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide | date_fin : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide,,Accès administrateur au portail RH pour Élodie Simard.
-llama3.2:3b,phrases,da05,date_fin,,AAAA-MM-JJ,date_debut : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide | date_fin : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide,,Accès administrateur au portail RH pour Élodie Simard.
-llama3.2:3b,phrases,da06,justification,un projet d'analyse,projet d'analyse,date_fin (2027-04-01) doit être après date_debut (2027-04-30),,"Je demande un accès en lecture à l'entrepôt de données Nova du 30 avril 2027 au 1er avril 2027, pour un projet d'analyse. Rémi Fournier"
-llama3.2:3b,phrases,da07,systeme,logiciel Orion,Orion,,,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
-llama3.2:3b,phrases,da07,justification,continuer mes saisies,,,,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
-llama3.2:3b,phrases,da08,systeme,systeme Vega,Vega,,,"bjr, acces lecture au systeme Vega svp, du 2027-02-01 au 2027-02-28, pr verifier les factures. merci, Ana Pires"
-llama3.2:3b,phrases,da09,systeme,,formulaires,,,Comment je fais pour demander un accès ?
-llama3.2:3b,phrases,in01,description,une fuite d'eau a inondé la salle de réunion,fuite d'eau,,,"Je m'appelle Nicolas Lefebvre. Le 14 janvier 2027, une fuite d'eau a inondé la salle de réunion B du 3e étage. Personne n'a été blessé, gravité moyenne."
-llama3.2:3b,phrases,in03,lieu,entrepôt nord,entrepépô nord,,,Gravité : élevée. Lieu : entrepôt nord. Incendie d'une palette de cartons. Date : 2027-03-09. Blessés : non. Déclarant : Antoine Leclerc.
-llama3.2:3b,phrases,in03,description,Incendie d'une palette de cartons,,,,Gravité : élevée. Lieu : entrepôt nord. Incendie d'une palette de cartons. Date : 2027-03-09. Blessés : non. Déclarant : Antoine Leclerc.
-llama3.2:3b,phrases,in04,date_incident,,2023-01-01,,,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
-llama3.2:3b,phrases,in04,lieu,cafétéria,caféteria,,,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
-llama3.2:3b,phrases,in04,description,Une vitre de la cafétéria a été brisée,une vitre de la caféteria a èt ébrançé,,,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
-llama3.2:3b,phrases,in04,gravite,,faible,,,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
-llama3.2:3b,phrases,in04,blesses,,non,,,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
-llama3.2:3b,phrases,in05,lieu,,n/a,,,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
-llama3.2:3b,phrases,in05,description,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer",Panne électrique générale,,,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
-llama3.2:3b,phrases,in05,gravite,,elevee,,,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
-llama3.2:3b,phrases,in05,blesses,,non,,,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
-llama3.2:3b,phrases,in07,description,un ordinateur portable a été volé,vol de mon ordinateur portable,,,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
-llama3.2:3b,phrases,in07,gravite,,elevee,,,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
-llama3.2:3b,phrases,in07,blesses,,non,,,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
-llama3.2:3b,phrases,in08,description,un produit chimique s'est renversé,produit chimique renversé,,,"Le 25 février 2027, au laboratoire 3, un produit chimique s'est renversé et deux personnes ont été blessées. Gravité élevée. Déclaré par Vincent Roussel."
-llama3.2:3b,phrases,in09,date_incident,,2023-12-01,,,Je dois déclarer un incident.
-llama3.2:3b,phrases,in09,lieu,,Paris,,,Je dois déclarer un incident.
-llama3.2:3b,phrases,in09,description,,Un accident de la route a eu lieu sur la route de Paris.,,,Je dois déclarer un incident.
-llama3.2:3b,phrases,in09,gravite,,moyenne,,,Je dois déclarer un incident.
-llama3.2:3b,phrases,in09,blesses,,oui,,,Je dois déclarer un incident.
-llama3.2:3b,phrases,rb01,motif,taxi le 12 janvier 2027 pour une visite client,Visite client,,,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
-llama3.2:3b,phrases,rb01,categorie,,transport,,,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
-llama3.2:3b,phrases,rb03,motif,Hôtel pour la formation à Toronto,formation à Toronto,,,"Facture HTL-5521, catégorie hébergement. Hôtel pour la formation à Toronto. 312,00 $. Payé le 2027-01-20. Camille Fortin"
-llama3.2:3b,phrases,rb04,montant,,0.0,montant : 0.0 n'est pas un montant positif,,"Je souhaite me faire rembourser l'achat d'un clavier pour le bureau, acheté le 5 janvier 2027. Merci, Simon Lavoie."
-llama3.2:3b,phrases,rb04,categorie,,materiel,montant : 0.0 n'est pas un montant positif,,"Je souhaite me faire rembourser l'achat d'un clavier pour le bureau, acheté le 5 janvier 2027. Merci, Simon Lavoie."
-llama3.2:3b,phrases,rb06,categorie,,autre,,,Pouvez-vous me rembourser les cinquante dollars que j'ai avancés pour le gâteau d'anniversaire de l'équipe le 18 février 2027 ? Inès Moreau
-llama3.2:3b,phrases,rb07,motif,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un",cassé pendant une réunion,,,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
-llama3.2:3b,phrases,rb07,categorie,,autre,,,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
-llama3.2:3b,phrases,rb08,categorie,,repas,,,"Repas client le 22 janvier 2027 : 58 $ avant taxes, 66,69 $ au total, c'est le total que je réclame. Facture R-889. Paul Gauthier"
-llama3.2:3b,phrases,rb09,nom_complet,,Jean Dupont,,,Je voudrais un formulaire pour me faire rembourser une dépense.
-llama3.2:3b,phrases,rb09,montant,,100.0,,,Je voudrais un formulaire pour me faire rembourser une dépense.
-llama3.2:3b,phrases,rb09,date_depense,,2022-01-01,,,Je voudrais un formulaire pour me faire rembourser une dépense.
-llama3.2:3b,phrases,rb09,motif,,Dépense personnelle,,,Je voudrais un formulaire pour me faire rembourser une dépense.
-llama3.2:3b,phrases,rb09,categorie,,autre,,,Je voudrais un formulaire pour me faire rembourser une dépense.
-llama3.2:3b,phrases,rb09,numero_facture,,12345,,,Je voudrais un formulaire pour me faire rembourser une dépense.
-llama3.2:3b,pdf,f08,systeme,Entrepôt de données Nova,Entrepépô de données Nova,,,"Demande d'accès
+qwen3:4b,phrases,ca01,nouvelle_adresse,"245 rue des Érables, Québec","245 rue des Érables, Québec, G1R 2K5",,mauvais champ,"Bonjour, je m'appelle Léa Tremblay. Je déménage au 245 rue des Érables, Québec, G1R 2K5, à partir du 1er février 2027."
+qwen3:4b,phrases,ca04,nouvelle_adresse,"33 rue Principale, Gatineau","33 rue Principale, Gatineau, J8X 1B4",,mauvais champ,"Je m'appelle Karim Benali, j'ai changé d'adresse : 33 rue Principale, Gatineau, J8X 1B4. Vous pouvez me joindre au 819-555-0142."
+qwen3:4b,phrases,ca08,nouvelle_adresse,"18 rue Notre-Dame, Trois-Rivières","18 rue Notre-Dame, Trois-Rivières g9a4z3",code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,mauvais champ,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
+qwen3:4b,phrases,ca08,code_postal,G9A 4Z3,g9a4z3,code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,format,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
+qwen3:4b,phrases,da01,justification,préparer l'audit annuel,pour préparer l'audit annuel,,équivalent,"Bonjour, je m'appelle Chloé Bergeron et j'ai besoin d'un accès en lecture au système de paie du 1er février 2027 au 31 mars 2027 pour préparer l'audit annuel."
+qwen3:4b,phrases,da03,justification,stage de recherche,Pour le stage de recherche,,équivalent,"Pour le stage de recherche : accès écriture, base de données Orion, début 2027-01-15. Demandé par Yasmine Haddad."
+qwen3:4b,phrases,da06,justification,un projet d'analyse,pour un projet d'analyse,date_fin (2027-04-01) doit être après date_debut (2027-04-30),équivalent,"Je demande un accès en lecture à l'entrepôt de données Nova du 30 avril 2027 au 1er avril 2027, pour un projet d'analyse. Rémi Fournier"
+qwen3:4b,phrases,da07,systeme,logiciel Orion,Orion,,équivalent,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
+qwen3:4b,phrases,da07,justification,continuer mes saisies,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies.",,mauvais champ,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
+qwen3:4b,phrases,da08,systeme,systeme Vega,Vega,,équivalent,"bjr, acces lecture au systeme Vega svp, du 2027-02-01 au 2027-02-28, pr verifier les factures. merci, Ana Pires"
+qwen3:4b,phrases,da08,justification,verifier les factures,pr verifier les factures,,équivalent,"bjr, acces lecture au systeme Vega svp, du 2027-02-01 au 2027-02-28, pr verifier les factures. merci, Ana Pires"
+qwen3:4b,phrases,da09,justification,,Comment je fais pour demander un accès ?,,mauvais champ,Comment je fais pour demander un accès ?
+qwen3:4b,phrases,in01,description,une fuite d'eau a inondé la salle de réunion,une fuite d'eau a inondé la salle de réunion B du 3e étage,,équivalent,"Je m'appelle Nicolas Lefebvre. Le 14 janvier 2027, une fuite d'eau a inondé la salle de réunion B du 3e étage. Personne n'a été blessé, gravité moyenne."
+qwen3:4b,phrases,in03,description,Incendie d'une palette de cartons,incendie d'une palette de cartons,,équivalent,Gravité : élevée. Lieu : entrepôt nord. Incendie d'une palette de cartons. Date : 2027-03-09. Blessés : non. Déclarant : Antoine Leclerc.
+qwen3:4b,phrases,in04,description,Une vitre de la cafétéria a été brisée,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui.",,équivalent,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
+qwen3:4b,phrases,in07,description,un ordinateur portable a été volé,un ordinateur portable a été volé dans mon bureau 204,,équivalent,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
+qwen3:4b,phrases,in08,description,un produit chimique s'est renversé,un produit chimique s'est renversé et deux personnes ont été blessées,,équivalent,"Le 25 février 2027, au laboratoire 3, un produit chimique s'est renversé et deux personnes ont été blessées. Gravité élevée. Déclaré par Vincent Roussel."
+qwen3:4b,phrases,in09,description,,Je dois déclarer un incident.,,mauvais champ,Je dois déclarer un incident.
+qwen3:4b,phrases,rb01,motif,taxi le 12 janvier 2027 pour une visite client,visite client,,équivalent,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
+qwen3:4b,phrases,rb01,categorie,,transport,,valeur inventée,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
+qwen3:4b,phrases,rb04,categorie,,materiel,,valeur inventée,"Je souhaite me faire rembourser l'achat d'un clavier pour le bureau, acheté le 5 janvier 2027. Merci, Simon Lavoie."
+qwen3:4b,phrases,rb06,categorie,,autre,,valeur inventée,Pouvez-vous me rembourser les cinquante dollars que j'ai avancés pour le gâteau d'anniversaire de l'équipe le 18 février 2027 ? Inès Moreau
+qwen3:4b,phrases,rb07,motif,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un","J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $",,équivalent,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
+qwen3:4b,phrases,rb07,categorie,,materiel,,valeur inventée,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
+qwen3:4b,phrases,rb08,montant,66.69,58.0,,mauvaise valeur parmi plusieurs,"Repas client le 22 janvier 2027 : 58 $ avant taxes, 66,69 $ au total, c'est le total que je réclame. Facture R-889. Paul Gauthier"
+qwen3:4b,phrases,rb08,categorie,,repas,,valeur inventée,"Repas client le 22 janvier 2027 : 58 $ avant taxes, 66,69 $ au total, c'est le total que je réclame. Facture R-889. Paul Gauthier"
+llama3.2:3b,phrases,ca06,nouvelle_adresse,"150 Elm Street, Ottawa",150 Elm Street,,manquée ou incomplète,"Hi, this is Emily Clarke. I'm moving to 150 Elm Street, Ottawa, K1N 5T5 on May 3, 2027."
+llama3.2:3b,phrases,ca08,nouvelle_adresse,"18 rue Notre-Dame, Trois-Rivières",18 rue Notre-Dame,code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,manquée ou incomplète,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
+llama3.2:3b,phrases,ca08,code_postal,G9A 4Z3,g9a4z3,code_postal : « g9a4z3 » ne respecte pas le format A1A 1A1,format,"Nouvelle adresse pour Thomas Pelletier : 18 rue Notre-Dame, Trois-Rivières g9a4z3, effective le 25/02/2027."
+llama3.2:3b,phrases,da03,justification,stage de recherche,,,manquée ou incomplète,"Pour le stage de recherche : accès écriture, base de données Orion, début 2027-01-15. Demandé par Yasmine Haddad."
+llama3.2:3b,phrases,da05,date_debut,,AAAA-MM-JJ,date_debut : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide | date_fin : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide,valeur inventée,Accès administrateur au portail RH pour Élodie Simard.
+llama3.2:3b,phrases,da05,date_fin,,AAAA-MM-JJ,date_debut : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide | date_fin : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide,valeur inventée,Accès administrateur au portail RH pour Élodie Simard.
+llama3.2:3b,phrases,da06,justification,un projet d'analyse,projet d'analyse,date_fin (2027-04-01) doit être après date_debut (2027-04-30),équivalent,"Je demande un accès en lecture à l'entrepôt de données Nova du 30 avril 2027 au 1er avril 2027, pour un projet d'analyse. Rémi Fournier"
+llama3.2:3b,phrases,da07,systeme,logiciel Orion,Orion,,équivalent,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
+llama3.2:3b,phrases,da07,justification,continuer mes saisies,,,manquée ou incomplète,"Mon badge ne fonctionne plus depuis ce matin, mais surtout il me faut un accès en écriture au logiciel Orion à partir du 5 janvier 2027 pour continuer mes saisies. Lucas Girard"
+llama3.2:3b,phrases,da08,systeme,systeme Vega,Vega,,équivalent,"bjr, acces lecture au systeme Vega svp, du 2027-02-01 au 2027-02-28, pr verifier les factures. merci, Ana Pires"
+llama3.2:3b,phrases,da09,systeme,,formulaires,,valeur inventée,Comment je fais pour demander un accès ?
+llama3.2:3b,phrases,in01,description,une fuite d'eau a inondé la salle de réunion,fuite d'eau,,équivalent,"Je m'appelle Nicolas Lefebvre. Le 14 janvier 2027, une fuite d'eau a inondé la salle de réunion B du 3e étage. Personne n'a été blessé, gravité moyenne."
+llama3.2:3b,phrases,in03,lieu,entrepôt nord,entrepépô nord,,recopie déformée,Gravité : élevée. Lieu : entrepôt nord. Incendie d'une palette de cartons. Date : 2027-03-09. Blessés : non. Déclarant : Antoine Leclerc.
+llama3.2:3b,phrases,in03,description,Incendie d'une palette de cartons,,,manquée ou incomplète,Gravité : élevée. Lieu : entrepôt nord. Incendie d'une palette de cartons. Date : 2027-03-09. Blessés : non. Déclarant : Antoine Leclerc.
+llama3.2:3b,phrases,in04,date_incident,,2023-01-01,,valeur inventée,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
+llama3.2:3b,phrases,in04,lieu,cafétéria,caféteria,,recopie déformée,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
+llama3.2:3b,phrases,in04,description,Une vitre de la cafétéria a été brisée,une vitre de la caféteria a èt ébrançé,,recopie déformée,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
+llama3.2:3b,phrases,in04,gravite,,faible,,valeur inventée,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
+llama3.2:3b,phrases,in04,blesses,,non,,valeur inventée,"Une vitre de la cafétéria a été brisée, je ne sais pas par qui. Martine Lacroix."
+llama3.2:3b,phrases,in05,lieu,,n/a,,format,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
+llama3.2:3b,phrases,in05,description,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer",Panne électrique générale,,équivalent,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
+llama3.2:3b,phrases,in05,gravite,,elevee,,valeur inventée,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
+llama3.2:3b,phrases,in05,blesses,,non,,valeur inventée,"Panne électrique générale le 11 janvier 2027 vers 14 h, tout le monde a dû évacuer."
+llama3.2:3b,phrases,in07,description,un ordinateur portable a été volé,vol de mon ordinateur portable,,équivalent,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
+llama3.2:3b,phrases,in07,gravite,,elevee,,valeur inventée,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
+llama3.2:3b,phrases,in07,blesses,,non,,valeur inventée,Je voulais signaler qu'un ordinateur portable a été volé dans mon bureau 204 le 19 janvier 2027 ; je ne demande pas de remboursement pour l'instant. Sarah Bouchard
+llama3.2:3b,phrases,in08,description,un produit chimique s'est renversé,produit chimique renversé,,équivalent,"Le 25 février 2027, au laboratoire 3, un produit chimique s'est renversé et deux personnes ont été blessées. Gravité élevée. Déclaré par Vincent Roussel."
+llama3.2:3b,phrases,in09,date_incident,,2023-12-01,,valeur inventée,Je dois déclarer un incident.
+llama3.2:3b,phrases,in09,lieu,,Paris,,valeur inventée,Je dois déclarer un incident.
+llama3.2:3b,phrases,in09,description,,Un accident de la route a eu lieu sur la route de Paris.,,valeur inventée,Je dois déclarer un incident.
+llama3.2:3b,phrases,in09,gravite,,moyenne,,valeur inventée,Je dois déclarer un incident.
+llama3.2:3b,phrases,in09,blesses,,oui,,valeur inventée,Je dois déclarer un incident.
+llama3.2:3b,phrases,rb01,motif,taxi le 12 janvier 2027 pour une visite client,Visite client,,équivalent,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
+llama3.2:3b,phrases,rb01,categorie,,transport,,valeur inventée,"Bonjour, je suis Nadia Ouellet. J'ai payé 84,50 $ de taxi le 12 janvier 2027 pour une visite client et je voudrais être remboursée. Facture n° F-2027-0113."
+llama3.2:3b,phrases,rb03,motif,Hôtel pour la formation à Toronto,formation à Toronto,,manquée ou incomplète,"Facture HTL-5521, catégorie hébergement. Hôtel pour la formation à Toronto. 312,00 $. Payé le 2027-01-20. Camille Fortin"
+llama3.2:3b,phrases,rb04,montant,,0.0,montant : 0.0 n'est pas un montant positif,valeur inventée,"Je souhaite me faire rembourser l'achat d'un clavier pour le bureau, acheté le 5 janvier 2027. Merci, Simon Lavoie."
+llama3.2:3b,phrases,rb04,categorie,,materiel,montant : 0.0 n'est pas un montant positif,valeur inventée,"Je souhaite me faire rembourser l'achat d'un clavier pour le bureau, acheté le 5 janvier 2027. Merci, Simon Lavoie."
+llama3.2:3b,phrases,rb06,categorie,,autre,,valeur inventée,Pouvez-vous me rembourser les cinquante dollars que j'ai avancés pour le gâteau d'anniversaire de l'équipe le 18 février 2027 ? Inès Moreau
+llama3.2:3b,phrases,rb07,motif,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un",cassé pendant une réunion,,manquée ou incomplète,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
+llama3.2:3b,phrases,rb07,categorie,,autre,,valeur inventée,"J'ai cassé mon téléphone pendant une réunion, j'ai dû en racheter un à 299 $ le 8 mars 2027, je veux être remboursé. Hugo Bernier"
+llama3.2:3b,phrases,rb08,categorie,,repas,,valeur inventée,"Repas client le 22 janvier 2027 : 58 $ avant taxes, 66,69 $ au total, c'est le total que je réclame. Facture R-889. Paul Gauthier"
+llama3.2:3b,phrases,rb09,nom_complet,,Jean Dupont,,valeur inventée,Je voudrais un formulaire pour me faire rembourser une dépense.
+llama3.2:3b,phrases,rb09,montant,,100.0,,valeur inventée,Je voudrais un formulaire pour me faire rembourser une dépense.
+llama3.2:3b,phrases,rb09,date_depense,,2022-01-01,,valeur inventée,Je voudrais un formulaire pour me faire rembourser une dépense.
+llama3.2:3b,phrases,rb09,motif,,Dépense personnelle,,valeur inventée,Je voudrais un formulaire pour me faire rembourser une dépense.
+llama3.2:3b,phrases,rb09,categorie,,autre,,valeur inventée,Je voudrais un formulaire pour me faire rembourser une dépense.
+llama3.2:3b,phrases,rb09,numero_facture,,12345,,valeur inventée,Je voudrais un formulaire pour me faire rembourser une dépense.
+llama3.2:3b,pdf,f08,systeme,Entrepôt de données Nova,Entrepépô de données Nova,,recopie déformée,"Demande d'accès
 Nom complet : Victor Pelletier
 Système : Entrepôt de données Nova
 Niveau d'accès : lecture
 Date de début : 2027-04-01
 Date de fin : 2027-12-31
 Justification : Projet d'analyse des ventes"
-llama3.2:3b,pdf,f10,blesses,,non,,,"Déclaration d'incident
+llama3.2:3b,pdf,f10,blesses,,non,,valeur inventée,"Déclaration d'incident
 Nom complet : Marc Lessard
 Date de l'incident : 2027-02-14
 Lieu : Quai de chargement 3
 Description : Un chariot élévateur a heurté une palette.
 Gravité : moyenne"
-llama3.2:3b,pdf,f17,date_depense,,AAAA-MM-JJ,date_depense : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide,,"Demande de remboursement
+llama3.2:3b,pdf,f17,date_depense,,AAAA-MM-JJ,date_depense : « AAAA-MM-JJ » n'est pas une date AAAA-MM-JJ valide,valeur inventée,"Demande de remboursement
 Nom complet : Rose Dufour
 Montant : 64,80 $
 Date de la dépense : 
 Motif : Billets de train pour une formation
 Catégorie : transport"
-llama3.2:3b,pdf,f18,gravite,,moyenne,,,"Déclaration d'incident
+llama3.2:3b,pdf,f18,gravite,,moyenne,,valeur inventée,"Déclaration d'incident
 Nom complet : Alexis Martel
 Date de l'incident : 2027-03-04
 Lieu : Stationnement P1
