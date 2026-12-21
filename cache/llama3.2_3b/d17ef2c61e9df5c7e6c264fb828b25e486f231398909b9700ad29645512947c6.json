@@ -1,0 +1,129 @@
+{
+ "requete": {
+  "model": "llama3.2:3b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "Tu remplis le formulaire « Demande d'accès » à partir du texte de l'utilisateur.\nChamps :\n- nom_complet\n- systeme\n- niveau_acces (valeurs possibles : lecture, ecriture, administrateur ; null si le texte ne le dit pas explicitement)\n- date_debut (format AAAA-MM-JJ)\n- date_fin (format AAAA-MM-JJ)\n- justification\nRègles :\n- Recopie seulement ce que dit le texte, sans rien deviner.\n- nom_complet : le nom d'une personne, écrit dans le texte. Si aucun nom de personne n'est donné, mets null ; n'y mets jamais une phrase du texte.\n- niveau_acces : ne remplis ce champ que si le texte dit explicitement la valeur (ou un synonyme évident). Ne la déduis jamais du reste du texte ; sinon mets null.\n- Si une information est absente ou impossible à déterminer, mets null (la valeur null, pas le texte \"null\").\nRéponds uniquement en JSON."
+   },
+   {
+    "role": "user",
+    "content": "Bonjour, je m'appelle Chloé Bergeron et j'ai besoin d'un accès en lecture au système de paie du 1er février 2027 au 31 mars 2027 pour préparer l'audit annuel."
+   }
+  ],
+  "format": {
+   "properties": {
+    "nom_complet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Nom Complet"
+    },
+    "systeme": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Systeme"
+    },
+    "niveau_acces": {
+     "anyOf": [
+      {
+       "enum": [
+        "lecture",
+        "ecriture",
+        "administrateur"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Niveau Acces"
+    },
+    "date_debut": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "AAAA-MM-JJ, null si absente",
+     "title": "Date Debut"
+    },
+    "date_fin": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "AAAA-MM-JJ, null si absente",
+     "title": "Date Fin"
+    },
+    "justification": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absente du texte",
+     "title": "Justification"
+    }
+   },
+   "title": "ChampsAcces",
+   "type": "object"
+  },
+  "think": null,
+  "options": {
+   "temperature": 0
+  }
+ },
+ "reponse": {
+  "model": "llama3.2:3b",
+  "created_at": "2026-12-21T10:16:09.738982Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1627013458,
+  "load_duration": 442166,
+  "prompt_eval_count": 304,
+  "prompt_eval_duration": 76965000,
+  "eval_count": 87,
+  "eval_duration": 1544072000,
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"nom_complet\" : \"Chloé Bergeron\",\n  \"systeme\" : \"système de paie\",\n  \"niveau_acces\" : \"lecture\",\n  \"date_debut\" : \"2027-02-01\",\n  \"date_fin\" : \"2027-03-31\",\n  \"justification\" : \"préparer l'audit annuel\"\n}",
+   "thinking": null,
+   "images": null,
+   "tool_name": null,
+   "tool_calls": null
+  },
+  "logprobs": null
+ }
+}

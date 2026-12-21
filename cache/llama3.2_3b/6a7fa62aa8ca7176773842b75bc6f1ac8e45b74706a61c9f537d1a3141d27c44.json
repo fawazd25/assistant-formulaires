@@ -1,0 +1,124 @@
+{
+ "requete": {
+  "model": "llama3.2:3b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "Tu remplis le formulaire « Changement d'adresse » à partir du texte de l'utilisateur.\nChamps :\n- nom_complet\n- nouvelle_adresse\n- code_postal (format lettre, chiffre, lettre, une espace, chiffre, lettre, chiffre, lettres en majuscules)\n- date_effet (format AAAA-MM-JJ)\n- ancienne_adresse\n- telephone\nRègles :\n- Recopie seulement ce que dit le texte, sans rien deviner.\n- nom_complet : le nom d'une personne, écrit dans le texte. Si aucun nom de personne n'est donné, mets null ; n'y mets jamais une phrase du texte.\n- Si une information est absente ou impossible à déterminer, mets null (la valeur null, pas le texte \"null\").\nRéponds uniquement en JSON."
+   },
+   {
+    "role": "user",
+    "content": "Changement d'adresse\nNom complet : Karim Benali\nNouvelle adresse : 88 rue King Ouest, Sherbrooke\nCode postal : J1H 1P8\nDate d'effet : 2027-05-15\nAncienne adresse : 14 rue Wellington, Sherbrooke\nTéléphone : 819-555-0142"
+   }
+  ],
+  "format": {
+   "properties": {
+    "nom_complet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Nom Complet"
+    },
+    "nouvelle_adresse": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absente du texte",
+     "title": "Nouvelle Adresse"
+    },
+    "code_postal": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "Lettre, chiffre, lettre, une espace, chiffre, lettre, chiffre (majuscules), null si absent",
+     "title": "Code Postal"
+    },
+    "date_effet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "AAAA-MM-JJ, null si absente",
+     "title": "Date Effet"
+    },
+    "ancienne_adresse": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absente du texte",
+     "title": "Ancienne Adresse"
+    },
+    "telephone": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Telephone"
+    }
+   },
+   "title": "ChampsAdresse",
+   "type": "object"
+  },
+  "think": null,
+  "options": {
+   "temperature": 0
+  }
+ },
+ "reponse": {
+  "model": "llama3.2:3b",
+  "created_at": "2026-12-21T10:17:21.397071Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1585068500,
+  "load_duration": 610209,
+  "prompt_eval_count": 286,
+  "prompt_eval_duration": 81692000,
+  "eval_count": 82,
+  "eval_duration": 1496283000,
+  "message": {
+   "role": "assistant",
+   "content": "{\"nom_complet\": \"Karim Benali\", \"nouvelle_adresse\": \"88 rue King Ouest, Sherbrooke\", \"code_postal\": \"J1H 1P8\", \"date_effet\": \"2027-05-15\", \"ancienne_adresse\": \"14 rue Wellington, Sherbrooke\", \"telephone\": \"819-555-0142\"}",
+   "thinking": null,
+   "images": null,
+   "tool_name": null,
+   "tool_calls": null
+  },
+  "logprobs": null
+ }
+}

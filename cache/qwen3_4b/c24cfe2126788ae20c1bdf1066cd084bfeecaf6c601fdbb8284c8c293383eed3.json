@@ -1,0 +1,131 @@
+{
+ "requete": {
+  "model": "qwen3:4b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "Tu remplis le formulaire « Demande de remboursement » à partir du texte de l'utilisateur.\nChamps :\n- nom_complet\n- montant (format nombre positif, en dollars)\n- date_depense (format AAAA-MM-JJ)\n- motif\n- categorie (valeurs possibles : transport, repas, hebergement, materiel, autre ; null si le texte ne le dit pas explicitement)\n- numero_facture\nRègles :\n- Recopie seulement ce que dit le texte, sans rien deviner.\n- nom_complet : le nom d'une personne, écrit dans le texte. Si aucun nom de personne n'est donné, mets null ; n'y mets jamais une phrase du texte.\n- categorie : ne remplis ce champ que si le texte dit explicitement la valeur (ou un synonyme évident). Ne la déduis jamais du reste du texte ; sinon mets null.\n- Si une information est absente ou impossible à déterminer, mets null (la valeur null, pas le texte \"null\").\nRéponds uniquement en JSON."
+   },
+   {
+    "role": "user",
+    "content": "Demande de remboursement\nNom complet : Louis Nadeau\nMontant : 27,35 $\nDate de la dépense : 2027-01-28\nMotif : Dîner avec un stagiaire\nCatégorie : repas"
+   }
+  ],
+  "format": {
+   "properties": {
+    "nom_complet": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Nom Complet"
+    },
+    "montant": {
+     "anyOf": [
+      {
+       "type": "number"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "En dollars, null si absent",
+     "title": "Montant"
+    },
+    "date_depense": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "AAAA-MM-JJ, null si absente",
+     "title": "Date Depense"
+    },
+    "motif": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Motif"
+    },
+    "categorie": {
+     "anyOf": [
+      {
+       "enum": [
+        "transport",
+        "repas",
+        "hebergement",
+        "materiel",
+        "autre"
+       ],
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absente du texte",
+     "title": "Categorie"
+    },
+    "numero_facture": {
+     "anyOf": [
+      {
+       "type": "string"
+      },
+      {
+       "type": "null"
+      }
+     ],
+     "default": null,
+     "description": "null si absent du texte",
+     "title": "Numero Facture"
+    }
+   },
+   "title": "ChampsRemboursement",
+   "type": "object"
+  },
+  "think": false,
+  "options": {
+   "temperature": 0
+  }
+ },
+ "reponse": {
+  "model": "qwen3:4b",
+  "created_at": "2026-12-21T10:17:12.120611Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1626807792,
+  "load_duration": 440500,
+  "prompt_eval_count": 308,
+  "prompt_eval_duration": 97734000,
+  "eval_count": 68,
+  "eval_duration": 1523195000,
+  "message": {
+   "role": "assistant",
+   "content": "{\"nom_complet\": \"Louis Nadeau\", \"montant\": 27.35, \"date_depense\": \"2027-01-28\", \"motif\": \"Dîner avec un stagiaire\", \"categorie\": \"repas\", \"numero_facture\": null}",
+   "thinking": null,
+   "images": null,
+   "tool_name": null,
+   "tool_calls": null
+  },
+  "logprobs": null
+ }
+}

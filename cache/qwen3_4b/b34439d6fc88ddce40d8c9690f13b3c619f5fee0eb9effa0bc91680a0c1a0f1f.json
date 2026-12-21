@@ -1,0 +1,1354 @@
+{
+ "requete": {
+  "model": "qwen3:4b",
+  "messages": [
+   {
+    "role": "system",
+    "content": "Tu choisis le formulaire qui correspond à la demande de l'utilisateur.\nFormulaires possibles :\n- changement_adresse : Signaler un déménagement et la date à partir de laquelle la nouvelle adresse s'applique.\n- demande_acces : Demander l'accès à un système informatique, avec un niveau d'accès et une période.\n- incident : Déclarer un incident survenu à une date et dans un lieu donnés.\n- remboursement : Demander le remboursement d'une dépense déjà payée.\n- aucun : la demande ne correspond à aucun de ces formulaires.\nSi la demande est hors sujet, trop vague ou concerne plusieurs formulaires à la fois, réponds aucun. Réponds uniquement en JSON."
+   },
+   {
+    "role": "user",
+    "content": "Expense reimbursement request\nFull name: Daniel Wright\nAmount: $1,250.00\nExpense date: February 17, 2027\nReason: Conference registration fee\nCategory: other\nInvoice number: INV-0093"
+   }
+  ],
+  "format": {
+   "properties": {
+    "formulaire": {
+     "description": "Le formulaire qui correspond à la demande, ou aucun",
+     "enum": [
+      "changement_adresse",
+      "demande_acces",
+      "incident",
+      "remboursement",
+      "aucun"
+     ],
+     "title": "Formulaire",
+     "type": "string"
+    }
+   },
+   "required": [
+    "formulaire"
+   ],
+   "title": "ChoixFormulaire",
+   "type": "object"
+  },
+  "think": false,
+  "logprobs": true,
+  "top_logprobs": 20,
+  "options": {
+   "temperature": 0
+  }
+ },
+ "reponse": {
+  "model": "qwen3:4b",
+  "created_at": "2026-12-21T10:17:17.010319Z",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 479207417,
+  "load_duration": 471500,
+  "prompt_eval_count": 231,
+  "prompt_eval_duration": 96428000,
+  "eval_count": 16,
+  "eval_duration": 376984000,
+  "message": {
+   "role": "assistant",
+   "content": "{\n  \"formulaire\": \"remboursement\"\n}",
+   "thinking": null,
+   "images": null,
+   "tool_name": null,
+   "tool_calls": null
+  },
+  "logprobs": [
+   {
+    "token": "{\n",
+    "logprob": -25.237911224365234,
+    "top_logprobs": [
+     {
+      "token": "Okay",
+      "logprob": -5.6864446378313005e-05
+     },
+     {
+      "token": "Alright",
+      "logprob": -9.869010925292969
+     },
+     {
+      "token": "We",
+      "logprob": -12.525848388671875
+     },
+     {
+      "token": " Okay",
+      "logprob": -14.193771362304688
+     },
+     {
+      "token": "Hmm",
+      "logprob": -14.589567184448242
+     },
+     {
+      "token": "好的",
+      "logprob": -15.533634185791016
+     },
+     {
+      "token": " okay",
+      "logprob": -16.474109649658203
+     },
+     {
+      "token": "嗯",
+      "logprob": -17.016448974609375
+     },
+     {
+      "token": "Nous",
+      "logprob": -17.418405532836914
+     },
+     {
+      "token": "Analy",
+      "logprob": -17.50079917907715
+     },
+     {
+      "token": "okay",
+      "logprob": -17.560497283935547
+     },
+     {
+      "token": "Je",
+      "logprob": -17.83502769470215
+     },
+     {
+      "token": "Let",
+      "logprob": -18.199596405029297
+     },
+     {
+      "token": "好吧",
+      "logprob": -18.28847885131836
+     },
+     {
+      "token": "Х",
+      "logprob": -18.584308624267578
+     },
+     {
+      "token": "First",
+      "logprob": -18.59197425842285
+     },
+     {
+      "token": "Ok",
+      "logprob": -18.62957763671875
+     },
+     {
+      "token": "I",
+      "logprob": -19.06749725341797
+     },
+     {
+      "token": "OK",
+      "logprob": -19.18674087524414
+     },
+     {
+      "token": "Bonjour",
+      "logprob": -19.564090728759766
+     }
+    ]
+   },
+   {
+    "token": " ",
+    "logprob": -0.0004575106722768396,
+    "top_logprobs": [
+     {
+      "token": " ",
+      "logprob": -0.0004575106722768396
+     },
+     {
+      "token": "   ",
+      "logprob": -8.098499298095703
+     },
+     {
+      "token": "",
+      "logprob": -9.254474639892578
+     },
+     {
+      "token": "\t",
+      "logprob": -9.97789192199707
+     },
+     {
+      "token": "\"",
+      "logprob": -11.679609298706055
+     },
+     {
+      "token": "  ",
+      "logprob": -13.272520065307617
+     },
+     {
+      "token": " \"",
+      "logprob": -14.219444274902344
+     },
+     {
+      "token": "　",
+      "logprob": -15.782424926757812
+     },
+     {
+      "token": "\"title",
+      "logprob": -16.196264266967773
+     },
+     {
+      "token": "  \n",
+      "logprob": -16.44213104248047
+     },
+     {
+      "token": " ",
+      "logprob": -16.5127010345459
+     },
+     {
+      "token": "\"@",
+      "logprob": -16.697874069213867
+     },
+     {
+      "token": "\"user",
+      "logprob": -16.83016586303711
+     },
+     {
+      "token": "\"in",
+      "logprob": -16.963743209838867
+     },
+     {
+      "token": "\"text",
+      "logprob": -17.314838409423828
+     },
+     {
+      "token": "\"name",
+      "logprob": -17.337074279785156
+     },
+     {
+      "token": "\"H",
+      "logprob": -17.352903366088867
+     },
+     {
+      "token": "     ",
+      "logprob": -17.383285522460938
+     },
+     {
+      "token": "       ",
+      "logprob": -17.40945053100586
+     },
+     {
+      "token": "\"g",
+      "logprob": -17.65547752380371
+     }
+    ]
+   },
+   {
+    "token": " \"",
+    "logprob": -0.00025949269183911383,
+    "top_logprobs": [
+     {
+      "token": " \"",
+      "logprob": -0.00025949269183911383
+     },
+     {
+      "token": " \"@",
+      "logprob": -8.340681076049805
+     },
+     {
+      "token": " \"_",
+      "logprob": -10.92868423461914
+     },
+     {
+      "token": " \"$",
+      "logprob": -12.998641967773438
+     },
+     {
+      "token": " \"__",
+      "logprob": -14.682609558105469
+     },
+     {
+      "token": " \"#",
+      "logprob": -15.56688117980957
+     },
+     {
+      "token": " “",
+      "logprob": -16.289962768554688
+     },
+     {
+      "token": " '",
+      "logprob": -16.833480834960938
+     },
+     {
+      "token": " \"\\\"",
+      "logprob": -16.8493709564209
+     },
+     {
+      "token": "\t",
+      "logprob": -17.162559509277344
+     },
+     {
+      "token": " ...\n",
+      "logprob": -17.17911148071289
+     },
+     {
+      "token": " \\\"",
+      "logprob": -17.232908248901367
+     },
+     {
+      "token": " //",
+      "logprob": -17.254671096801758
+     },
+     {
+      "token": "",
+      "logprob": -17.27151107788086
+     },
+     {
+      "token": " \"**",
+      "logprob": -17.313325881958008
+     },
+     {
+      "token": " \"?",
+      "logprob": -17.824901580810547
+     },
+     {
+      "token": " \"'",
+      "logprob": -17.844009399414062
+     },
+     {
+      "token": " ...",
+      "logprob": -17.93938446044922
+     },
+     {
+      "token": " \"@/",
+      "logprob": -18.122425079345703
+     },
+     {
+      "token": " \"//",
+      "logprob": -18.190786361694336
+     }
+    ]
+   },
+   {
+    "token": "form",
+    "logprob": -1.2407453060150146,
+    "top_logprobs": [
+     {
+      "token": "form",
+      "logprob": -1.2407453060150146
+     },
+     {
+      "token": "full",
+      "logprob": -1.324035406112671
+     },
+     {
+      "token": "demand",
+      "logprob": -2.3516461849212646
+     },
+     {
+      "token": "type",
+      "logprob": -2.6095311641693115
+     },
+     {
+      "token": "Full",
+      "logprob": -2.7448041439056396
+     },
+     {
+      "token": "user",
+      "logprob": -3.0347726345062256
+     },
+     {
+      "token": "formula",
+      "logprob": -3.063697576522827
+     },
+     {
+      "token": "nom",
+      "logprob": -3.7101476192474365
+     },
+     {
+      "token": "message",
+      "logprob": -4.39442777633667
+     },
+     {
+      "token": "request",
+      "logprob": -4.730628490447998
+     },
+     {
+      "token": "instruction",
+      "logprob": -4.815150737762451
+     },
+     {
+      "token": "fullname",
+      "logprob": -5.05612325668335
+     },
+     {
+      "token": "analy",
+      "logprob": -5.39269495010376
+     },
+     {
+      "token": "text",
+      "logprob": -5.4574055671691895
+     },
+     {
+      "token": "description",
+      "logprob": -5.506537914276123
+     },
+     {
+      "token": "action",
+      "logprob": -5.656177043914795
+     },
+     {
+      "token": "fullName",
+      "logprob": -5.689277172088623
+     },
+     {
+      "token": "input",
+      "logprob": -6.022983074188232
+     },
+     {
+      "token": "prompt",
+      "logprob": -6.2001051902771
+     },
+     {
+      "token": "response",
+      "logprob": -6.523931980133057
+     }
+    ]
+   },
+   {
+    "token": "ul",
+    "logprob": -2.8151917457580566,
+    "top_logprobs": [
+     {
+      "token": "\":",
+      "logprob": -0.850166916847229
+     },
+     {
+      "token": "_name",
+      "logprob": -1.233202576637268
+     },
+     {
+      "token": "ule",
+      "logprob": -2.2640576362609863
+     },
+     {
+      "token": "_type",
+      "logprob": -2.30698823928833
+     },
+     {
+      "token": "ul",
+      "logprob": -2.8151917457580566
+     },
+     {
+      "token": "Name",
+      "logprob": -5.63970422744751
+     },
+     {
+      "token": "Type",
+      "logprob": -6.2498250007629395
+     },
+     {
+      "token": "_id",
+      "logprob": -6.451089382171631
+     },
+     {
+      "token": "type",
+      "logprob": -6.6402907371521
+     },
+     {
+      "token": "_choice",
+      "logprob": -6.6860671043396
+     },
+     {
+      "token": "ular",
+      "logprob": -6.912601947784424
+     },
+     {
+      "token": "name",
+      "logprob": -6.9804463386535645
+     },
+     {
+      "token": "ules",
+      "logprob": -7.204395771026611
+     },
+     {
+      "token": "\"",
+      "logprob": -7.290985584259033
+     },
+     {
+      "token": "ulation",
+      "logprob": -7.49998140335083
+     },
+     {
+      "token": "ulas",
+      "logprob": -7.5646653175354
+     },
+     {
+      "token": "ulaire",
+      "logprob": -7.7974629402160645
+     },
+     {
+      "token": "_nom",
+      "logprob": -8.024855613708496
+     },
+     {
+      "token": "_",
+      "logprob": -8.248271942138672
+     },
+     {
+      "token": "_to",
+      "logprob": -8.301986694335938
+     }
+    ]
+   },
+   {
+    "token": "ai",
+    "logprob": -11.012784957885742,
+    "top_logprobs": [
+     {
+      "token": "aires",
+      "logprob": -4.685034946305677e-05
+     },
+     {
+      "token": "ai",
+      "logprob": -11.012784957885742
+     },
+     {
+      "token": "air",
+      "logprob": -11.036805152893066
+     },
+     {
+      "token": "are",
+      "logprob": -12.151640892028809
+     },
+     {
+      "token": "aire",
+      "logprob": -13.080527305603027
+     },
+     {
+      "token": "iere",
+      "logprob": -13.521761894226074
+     },
+     {
+      "token": "at",
+      "logprob": -14.221415519714355
+     },
+     {
+      "token": "ais",
+      "logprob": -14.221724510192871
+     },
+     {
+      "token": "ard",
+      "logprob": -14.2512788772583
+     },
+     {
+      "token": "airo",
+      "logprob": -14.422232627868652
+     },
+     {
+      "token": "ire",
+      "logprob": -14.513466835021973
+     },
+     {
+      "token": "airs",
+      "logprob": -14.856718063354492
+     },
+     {
+      "token": "arem",
+      "logprob": -14.905281066894531
+     },
+     {
+      "token": "\":",
+      "logprob": -14.917084693908691
+     },
+     {
+      "token": "ait",
+      "logprob": -15.302685737609863
+     },
+     {
+      "token": "ere",
+      "logprob": -15.7114896774292
+     },
+     {
+      "token": "ière",
+      "logprob": -15.72805118560791
+     },
+     {
+      "token": "aim",
+      "logprob": -15.742493629455566
+     },
+     {
+      "token": "naire",
+      "logprob": -15.837198257446289
+     },
+     {
+      "token": "ier",
+      "logprob": -16.0078067779541
+     }
+    ]
+   },
+   {
+    "token": "re",
+    "logprob": -12.768105506896973,
+    "top_logprobs": [
+     {
+      "token": "\":",
+      "logprob": -0.44141098856925964
+     },
+     {
+      "token": "res",
+      "logprob": -1.6883211135864258
+     },
+     {
+      "token": "\"\n",
+      "logprob": -2.7096736431121826
+     },
+     {
+      "token": "\n",
+      "logprob": -3.323636054992676
+     },
+     {
+      "token": "\"",
+      "logprob": -4.216967582702637
+     },
+     {
+      "token": "_re",
+      "logprob": -4.601162910461426
+     },
+     {
+      "token": "\":\n",
+      "logprob": -4.601621627807617
+     },
+     {
+      "token": "_",
+      "logprob": -5.581838607788086
+     },
+     {
+      "token": "_res",
+      "logprob": -5.892590522766113
+     },
+     {
+      "token": "ress",
+      "logprob": -6.193857192993164
+     },
+     {
+      "token": "Re",
+      "logprob": -6.413593292236328
+     },
+     {
+      "token": "1",
+      "logprob": -6.4565534591674805
+     },
+     {
+      "token": "ere",
+      "logprob": -6.483389854431152
+     },
+     {
+      "token": "_name",
+      "logprob": -6.488289833068848
+     },
+     {
+      "token": "_id",
+      "logprob": -7.130763053894043
+     },
+     {
+      "token": "\"\n\n",
+      "logprob": -7.142159461975098
+     },
+     {
+      "token": "ro",
+      "logprob": -7.262713432312012
+     },
+     {
+      "token": "ers",
+      "logprob": -7.274401664733887
+     },
+     {
+      "token": " ",
+      "logprob": -7.285362243652344
+     },
+     {
+      "token": "\n\n",
+      "logprob": -7.617461204528809
+     }
+    ]
+   },
+   {
+    "token": "\":",
+    "logprob": -0.006342754699289799,
+    "top_logprobs": [
+     {
+      "token": "\":",
+      "logprob": -0.006342754699289799
+     },
+     {
+      "token": "_util",
+      "logprob": -6.518902778625488
+     },
+     {
+      "token": "_type",
+      "logprob": -6.763058662414551
+     },
+     {
+      "token": "_demand",
+      "logprob": -7.219985008239746
+     },
+     {
+      "token": "_selection",
+      "logprob": -7.424407005310059
+     },
+     {
+      "token": "\"",
+      "logprob": -7.936587333679199
+     },
+     {
+      "token": "_id",
+      "logprob": -7.95932674407959
+     },
+     {
+      "token": "_name",
+      "logprob": -8.677416801452637
+     },
+     {
+      "token": "_choice",
+      "logprob": -8.96826457977295
+     },
+     {
+      "token": "_",
+      "logprob": -9.154318809509277
+     },
+     {
+      "token": "_s",
+      "logprob": -9.229806900024414
+     },
+     {
+      "token": "_ident",
+      "logprob": -9.29447078704834
+     },
+     {
+      "token": "_nom",
+      "logprob": -9.518195152282715
+     },
+     {
+      "token": "_selected",
+      "logprob": -9.627277374267578
+     },
+     {
+      "token": "_cor",
+      "logprob": -9.664498329162598
+     },
+     {
+      "token": "_select",
+      "logprob": -9.785850524902344
+     },
+     {
+      "token": "_re",
+      "logprob": -9.804442405700684
+     },
+     {
+      "token": "_associ",
+      "logprob": -9.897162437438965
+     },
+     {
+      "token": "_rec",
+      "logprob": -10.09116268157959
+     },
+     {
+      "token": "_ch",
+      "logprob": -10.212775230407715
+     }
+    ]
+   },
+   {
+    "token": " \"",
+    "logprob": -0.0014680665917694569,
+    "top_logprobs": [
+     {
+      "token": " \"",
+      "logprob": -0.0014680665917694569
+     },
+     {
+      "token": " {\n",
+      "logprob": -6.59570837020874
+     },
+     {
+      "token": " \"\",\n",
+      "logprob": -10.607747077941895
+     },
+     {
+      "token": " [\n",
+      "logprob": -10.75814151763916
+     },
+     {
+      "token": " \"\"\n",
+      "logprob": -11.077742576599121
+     },
+     {
+      "token": " \"?",
+      "logprob": -11.34669017791748
+     },
+     {
+      "token": " ",
+      "logprob": -11.487065315246582
+     },
+     {
+      "token": " null",
+      "logprob": -12.4233980178833
+     },
+     {
+      "token": " ?\n",
+      "logprob": -12.674057960510254
+     },
+     {
+      "token": " (\n",
+      "logprob": -13.394103050231934
+     },
+     {
+      "token": " \"_",
+      "logprob": -13.7643461227417
+     },
+     {
+      "token": " \"$",
+      "logprob": -13.889466285705566
+     },
+     {
+      "token": " \n",
+      "logprob": -14.109635353088379
+     },
+     {
+      "token": " \"**",
+      "logprob": -14.183711051940918
+     },
+     {
+      "token": " \"\n",
+      "logprob": -14.245043754577637
+     },
+     {
+      "token": " {",
+      "logprob": -14.490225791931152
+     },
+     {
+      "token": " \"#",
+      "logprob": -14.5852689743042
+     },
+     {
+      "token": " '",
+      "logprob": -14.711400032043457
+     },
+     {
+      "token": " ?",
+      "logprob": -14.729531288146973
+     },
+     {
+      "token": " \"__",
+      "logprob": -14.935067176818848
+     }
+    ]
+   },
+   {
+    "token": "rem",
+    "logprob": -0.0004495796747505665,
+    "top_logprobs": [
+     {
+      "token": "rem",
+      "logprob": -0.0004495796747505665
+     },
+     {
+      "token": "reb",
+      "logprob": -8.902968406677246
+     },
+     {
+      "token": "rema",
+      "logprob": -9.08145809173584
+     },
+     {
+      "token": "ren",
+      "logprob": -9.71033000946045
+     },
+     {
+      "token": "re",
+      "logprob": -9.846576690673828
+     },
+     {
+      "token": "none",
+      "logprob": -11.254260063171387
+     },
+     {
+      "token": "reme",
+      "logprob": -11.404362678527832
+     },
+     {
+      "token": "a",
+      "logprob": -11.79575252532959
+     },
+     {
+      "token": "Rem",
+      "logprob": -12.575250625610352
+     },
+     {
+      "token": " rem",
+      "logprob": -12.615843772888184
+     },
+     {
+      "token": "n",
+      "logprob": -12.767068862915039
+     },
+     {
+      "token": "reste",
+      "logprob": -12.77192211151123
+     },
+     {
+      "token": "ram",
+      "logprob": -12.798094749450684
+     },
+     {
+      "token": "d",
+      "logprob": -13.061491966247559
+     },
+     {
+      "token": "semb",
+      "logprob": -13.151228904724121
+     },
+     {
+      "token": "forme",
+      "logprob": -13.27858829498291
+     },
+     {
+      "token": "remen",
+      "logprob": -13.287772178649902
+     },
+     {
+      "token": " Rem",
+      "logprob": -13.564799308776855
+     },
+     {
+      "token": "ref",
+      "logprob": -13.625819206237793
+     },
+     {
+      "token": "change",
+      "logprob": -13.65530776977539
+     }
+    ]
+   },
+   {
+    "token": "b",
+    "logprob": -2.3841860752327193e-07,
+    "top_logprobs": [
+     {
+      "token": "b",
+      "logprob": -2.3841860752327193e-07
+     },
+     {
+      "token": "bour",
+      "logprob": -15.419670104980469
+     },
+     {
+      "token": " b",
+      "logprob": -18.54836082458496
+     },
+     {
+      "token": "bourg",
+      "logprob": -18.579206466674805
+     },
+     {
+      "token": "bursement",
+      "logprob": -18.68686294555664
+     },
+     {
+      "token": "bur",
+      "logprob": -19.442028045654297
+     },
+     {
+      "token": "ise",
+      "logprob": -20.13253402709961
+     },
+     {
+      "token": "d",
+      "logprob": -20.397586822509766
+     },
+     {
+      "token": "bo",
+      "logprob": -20.938861846923828
+     },
+     {
+      "token": "б",
+      "logprob": -21.361194610595703
+     },
+     {
+      "token": "ar",
+      "logprob": -21.362565994262695
+     },
+     {
+      "token": "ba",
+      "logprob": -21.451370239257812
+     },
+     {
+      "token": "B",
+      "logprob": -21.517627716064453
+     },
+     {
+      "token": "bout",
+      "logprob": -21.540088653564453
+     },
+     {
+      "token": "br",
+      "logprob": -21.572982788085938
+     },
+     {
+      "token": "bu",
+      "logprob": -21.578399658203125
+     },
+     {
+      "token": "ont",
+      "logprob": -21.64801025390625
+     },
+     {
+      "token": "bate",
+      "logprob": -21.702043533325195
+     },
+     {
+      "token": "base",
+      "logprob": -21.828475952148438
+     },
+     {
+      "token": "borne",
+      "logprob": -21.900283813476562
+     }
+    ]
+   },
+   {
+    "token": "ourse",
+    "logprob": -5.340718780644238e-05,
+    "top_logprobs": [
+     {
+      "token": "ourse",
+      "logprob": -5.340718780644238e-05
+     },
+     {
+      "token": "ours",
+      "logprob": -10.080936431884766
+     },
+     {
+      "token": "ourage",
+      "logprob": -12.487926483154297
+     },
+     {
+      "token": "ourses",
+      "logprob": -12.870498657226562
+     },
+     {
+      "token": "OURSE",
+      "logprob": -13.405281066894531
+     },
+     {
+      "token": "ousse",
+      "logprob": -13.768804550170898
+     },
+     {
+      "token": "orse",
+      "logprob": -14.188285827636719
+     },
+     {
+      "token": "our",
+      "logprob": -14.485706329345703
+     },
+     {
+      "token": "ouse",
+      "logprob": -14.673254013061523
+     },
+     {
+      "token": "ource",
+      "logprob": -15.004411697387695
+     },
+     {
+      "token": "urse",
+      "logprob": -15.272723197937012
+     },
+     {
+      "token": "ordinate",
+      "logprob": -15.715291023254395
+     },
+     {
+      "token": "urses",
+      "logprob": -16.258512496948242
+     },
+     {
+      "token": "urs",
+      "logprob": -17.319107055664062
+     },
+     {
+      "token": "verse",
+      "logprob": -17.513896942138672
+     },
+     {
+      "token": "urance",
+      "logprob": -17.7767333984375
+     },
+     {
+      "token": "usement",
+      "logprob": -17.994722366333008
+     },
+     {
+      "token": "urchase",
+      "logprob": -18.006855010986328
+     },
+     {
+      "token": "ous",
+      "logprob": -18.08823013305664
+     },
+     {
+      "token": "uste",
+      "logprob": -18.32152557373047
+     }
+    ]
+   },
+   {
+    "token": "ment",
+    "logprob": 0.0,
+    "top_logprobs": [
+     {
+      "token": "ment",
+      "logprob": 0.0
+     },
+     {
+      "token": "MENT",
+      "logprob": -17.477981567382812
+     },
+     {
+      "token": "ments",
+      "logprob": -17.495929718017578
+     },
+     {
+      "token": "ement",
+      "logprob": -18.231082916259766
+     },
+     {
+      "token": "me",
+      "logprob": -20.435197830200195
+     },
+     {
+      "token": " ment",
+      "logprob": -21.250812530517578
+     },
+     {
+      "token": "mt",
+      "logprob": -21.854036331176758
+     },
+     {
+      "token": "met",
+      "logprob": -21.96927261352539
+     },
+     {
+      "token": "rement",
+      "logprob": -22.061077117919922
+     },
+     {
+      "token": "mnt",
+      "logprob": -22.26581382751465
+     },
+     {
+      "token": "nement",
+      "logprob": -22.495807647705078
+     },
+     {
+      "token": "nt",
+      "logprob": -22.926279067993164
+     },
+     {
+      "token": "mant",
+      "logprob": -23.499378204345703
+     },
+     {
+      "token": "m",
+      "logprob": -23.622596740722656
+     },
+     {
+      "token": "tement",
+      "logprob": -23.66720199584961
+     },
+     {
+      "token": "mental",
+      "logprob": -23.762889862060547
+     },
+     {
+      "token": "mente",
+      "logprob": -23.98649024963379
+     },
+     {
+      "token": "mentation",
+      "logprob": -24.03424835205078
+     },
+     {
+      "token": "mer",
+      "logprob": -24.35369873046875
+     },
+     {
+      "token": "lement",
+      "logprob": -24.375865936279297
+     }
+    ]
+   },
+   {
+    "token": "\"\n",
+    "logprob": -4.506272315979004,
+    "top_logprobs": [
+     {
+      "token": "\",\n",
+      "logprob": -0.01110739167779684
+     },
+     {
+      "token": "\"\n",
+      "logprob": -4.506272315979004
+     },
+     {
+      "token": "\",",
+      "logprob": -12.238127708435059
+     },
+     {
+      "token": " :",
+      "logprob": -13.643362998962402
+     },
+     {
+      "token": "\"\n\n",
+      "logprob": -16.078346252441406
+     },
+     {
+      "token": " \",\n",
+      "logprob": -16.132020950317383
+     },
+     {
+      "token": "\"",
+      "logprob": -16.175127029418945
+     },
+     {
+      "token": "\",\n\n",
+      "logprob": -17.149539947509766
+     },
+     {
+      "token": " ?",
+      "logprob": -17.335350036621094
+     },
+     {
+      "token": "',\n",
+      "logprob": -17.59804344177246
+     },
+     {
+      "token": "?\",\n",
+      "logprob": -18.035036087036133
+     },
+     {
+      "token": "\"}\n",
+      "logprob": -18.135541915893555
+     },
+     {
+      "token": "\")\n",
+      "logprob": -18.226835250854492
+     },
+     {
+      "token": "\"},\n",
+      "logprob": -18.2791748046875
+     },
+     {
+      "token": " \"\n",
+      "logprob": -18.383224487304688
+     },
+     {
+      "token": ",\n",
+      "logprob": -19.25472068786621
+     },
+     {
+      "token": "?\"\n",
+      "logprob": -19.77178382873535
+     },
+     {
+      "token": ":",
+      "logprob": -20.06833839416504
+     },
+     {
+      "token": " -",
+      "logprob": -20.485746383666992
+     },
+     {
+      "token": " (",
+      "logprob": -20.636337280273438
+     }
+    ]
+   },
+   {
+    "token": "}",
+    "logprob": -14.147659301757812,
+    "top_logprobs": [
+     {
+      "token": "}\n",
+      "logprob": -0.0008167382329702377
+     },
+     {
+      "token": "}\n\n",
+      "logprob": -7.113850116729736
+     },
+     {
+      "token": "},\n",
+      "logprob": -14.021360397338867
+     },
+     {
+      "token": "}",
+      "logprob": -14.147659301757812
+     },
+     {
+      "token": " ",
+      "logprob": -14.160209655761719
+     },
+     {
+      "token": "};\n",
+      "logprob": -16.17377471923828
+     },
+     {
+      "token": "}\n\n\n",
+      "logprob": -16.21640396118164
+     },
+     {
+      "token": " }\n",
+      "logprob": -16.540781021118164
+     },
+     {
+      "token": "}}\n",
+      "logprob": -18.008819580078125
+     },
+     {
+      "token": "\"}\n",
+      "logprob": -18.098018646240234
+     },
+     {
+      "token": "]\n",
+      "logprob": -18.320707321166992
+     },
+     {
+      "token": "}</",
+      "logprob": -18.34354019165039
+     },
+     {
+      "token": "},",
+      "logprob": -18.36598014831543
+     },
+     {
+      "token": "}{\n",
+      "logprob": -18.453645706176758
+     },
+     {
+      "token": "})\n",
+      "logprob": -18.722553253173828
+     },
+     {
+      "token": "}]\n",
+      "logprob": -18.802413940429688
+     },
+     {
+      "token": "}`\n",
+      "logprob": -18.913671493530273
+     },
+     {
+      "token": "}.\n",
+      "logprob": -19.057571411132812
+     },
+     {
+      "token": "}\r\n",
+      "logprob": -19.11383628845215
+     },
+     {
+      "token": "}\"\n",
+      "logprob": -19.200237274169922
+     }
+    ]
+   }
+  ]
+ }
+}
