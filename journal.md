@@ -102,3 +102,11 @@ L'écart est faible parce que mes images sont générées : nettes, droites et s
 
 - Après l'extraction, convertir la chaîne `"null"` en `null` : llama3.2 la produit souvent (f05, f16), et sans cette conversion `evaluer.py` comptera comme présentes des valeurs absentes.
 - Avant de comparer, normaliser les champs texte (espaces, retours à la ligne, ponctuation finale) : sinon `evaluer.py` comptera comme fausses des extractions justes, comme la description de f09 sans son point final.
+
+## Séance 5 : mesurer
+
+### Vérité terrain : six valeurs paraphrasées (corrigé le 2026-12-21, avant le test)
+
+La convention de la vérité dit que le texte libre est recopié tel qu'il est écrit dans la phrase. En écrivant les phrases, j'ai pourtant paraphrasé six valeurs : `motif` de rb01 et rb07, `description` de in02, in04, in05 et in06 (quatre en test, deux en réglage). Avec une comparaison exacte, les quatre champs de test auraient été comptés faux quel que soit le modèle.
+
+Je les ai repérées en comparant chaque valeur texte de la vérité à sa phrase, sans regarder aucune prédiction. Chaque valeur est remplacée par le plus court passage de la phrase qui garde le sens de l'ancienne valeur, quitte à y laisser une date ou un lieu (in04 : « Une vitre de la cafétéria a été brisée » ; in06 : « qqun a glisser sur le plancher mouiller », avec ses fautes). Les PDF ne sont pas concernés : leurs valeurs y sont imprimées telles quelles.
