@@ -59,7 +59,7 @@ Sur « La semaine dernière, une étagère est tombée… », qwen3:4b a renvoy�
 
 Je mets 5 PDF sur 20 en réglage, dans `donnees/pdf/split.json` : le premier PDF normal de chaque formulaire (f01, f05, f09, f12) et f16, le PDF à deux colonnes de l'exercice. Les 15 autres vont en test, dont 4 des 5 PDF difficiles (f17 à f20). Comme aucun résultat n'existait encore, une règle fixe suffisait ; je n'ai pas fait de tirage.
 
-Je n'ai pas tout mis en test pour deux raisons. L'exercice oblige à lancer l'extraction sur f16 et à regarder le résultat, donc f16 ne peut plus servir d'examen. Et les PDF n'ont pas la même forme que les phrases (« Libellé : valeur »), donc il faut quelques exemples pour régler le prompt sur ce format. En contrepartie, il ne reste que 15 PDF en test, et les intervalles de confiance seront larges (voir la section 1.4).
+J'ai gardé ces 5 PDF en réglage pour deux raisons. L'exercice oblige à lancer l'extraction sur f16 et à regarder le résultat, donc f16 ne peut plus servir d'examen. Et les PDF n'ont pas la même forme que les phrases (« Libellé : valeur »), donc il faut quelques exemples pour régler le prompt sur ce format. En contrepartie, il ne reste que 15 PDF en test, et les intervalles de confiance seront larges (voir la section 1.4).
 
 À la date du partage, aucun modèle n'avait vu les 20 PDF. J'avais seulement lu leur texte avec `get_text` pour vérifier la génération, et l'essai de bout en bout de la séance 3 portait sur un autre PDF, créé à part.
 
@@ -129,7 +129,7 @@ Sur les 10 phrases de réglage, avant et après (vérité déjà corrigée) :
 | llama3.2:3b | 1re version | 0,75 | 0,31 | 8/10 |
 | llama3.2:3b | gardé | 0,78 | 0,31 | 8/10 |
 
-Pour qwen3, l'hallucination baisse nettement, surtout grâce au nom et à la gravité. L'exactitude baisse un peu, parce qu'il recopie des justifications et des descriptions plus longues que la vérité et qu'il répond maintenant `blesses = non` pour in02, où un collègue s'est fait mal. Pour llama3.2, le code postal inventé disparaît, mais il invente maintenant une date sur rb05 (`2023-12-31`, que la règle ne voit pas) et une ancienne adresse sur f16. Sur 10 phrases, tous ces écarts restent dans la marge du bootstrap : je ne peux pas dire que le prompt gardé est meilleur, seulement que les erreurs visées ont surtout disparu chez qwen3. Les PDF de réglage restent justes à 100 % pour qwen3.
+Pour qwen3, l'hallucination baisse nettement, surtout grâce au nom et à la gravité. L'exactitude baisse un peu, parce qu'il recopie des justifications et des descriptions plus longues que la vérité et qu'il répond maintenant `blesses = non` pour in02, où un collègue s'est fait mal. Pour llama3.2, le code postal inventé disparaît, mais il invente maintenant une date sur rb05 (`2023-12-31`, que la règle ne voit pas) et une ancienne adresse sur f16. Sur 10 phrases, tous ces écarts restent dans la marge du bootstrap, donc rien ne prouve que le prompt gardé soit meilleur. Les erreurs visées ont surtout disparu chez qwen3, qui reste juste à 100 % sur les PDF de réglage.
 
 ### Résultats du test (lancement unique, 2026-12-21 à 11 h 14)
 
@@ -145,7 +145,7 @@ Pour qwen3, l'hallucination baisse nettement, surtout grâce au nom et à la gra
 | Documents à corriger | 0,44 [0,31 ; 0,60] | 0,58 [0,44 ; 0,73] | −0,13 [−0,29 ; +0,02] |
 | Latence médiane | 2,38 s | 1,74 s | |
 
-Je ne recopie pas le rappel des champs manquants : il vaut exactement 1 moins le taux d'hallucination (pour qwen3, 58/65 = 0,89 et 7/65 = 0,11), puisqu'un champ absent est soit laissé à null, soit rempli. La précision des manquants dit autre chose : quand qwen3 met null, le champ est toujours vraiment absent ; llama3.2 met parfois null sur une valeur écrite dans le texte.
+Le rappel des champs manquants vaut exactement 1 moins le taux d'hallucination (pour qwen3, 58/65 = 0,89 et 7/65 = 0,11), puisqu'un champ absent est soit laissé à null, soit rempli. La précision des manquants mesure autre chose : parmi les champs mis à null, la part qui est vraiment absente. Quand qwen3 met null, le champ est toujours absent ; llama3.2 met parfois null sur une valeur écrite dans le texte.
 
 Sur les 15 PDF de test, qwen3:4b n'a aucun document à corriger ; llama3.2:3b en a 4 (0,27 [0,07 ; 0,53]).
 
@@ -161,6 +161,6 @@ Le test a été lancé une seule fois, après le commit de la mesure figée. Les
 
 La plus fréquente est la valeur inventée : 35 erreurs sur 77, dont 30 chez llama3.2. Elle se divise en 21 valeurs déduites (un champ à choix rempli alors que le texte ne dit pas la valeur, contre la consigne du prompt) et 14 valeurs inventées de toutes pièces, toutes chez llama3.2. Les pires cas sont rb09 et in09, deux phrases qui ne contiennent rien à extraire : llama3.2 y invente un document entier (« Jean Dupont », 100 $, la facture 12345, un accident de la route à Paris).
 
-Je changerais d'abord ce qui se passe quand le texte ne donne pas une valeur. Aujourd'hui, l'extraction est appelée même quand la phrase est vide, et rien ne vérifie qu'une valeur vient bien du texte. Je mettrais une règle d'ancrage après l'extraction : une valeur de texte libre ou de choix doit se retrouver dans le texte (après normalisation), sinon elle repasse à `null`. Les champs obligatoires restés à `null` deviennent alors des questions à l'utilisateur, posées avec le champ `question` des JSON. Une phrase comme rb09 n'a plus besoin d'extraction : l'assistant pose directement les questions du formulaire. Cette règle ne dépend pas du modèle, et elle viserait les deux sous-groupes de la catégorie la plus fréquente.
+Je changerais d'abord ce qui se passe quand le texte ne donne pas une valeur. Aujourd'hui, l'extraction est appelée même quand la phrase est vide, et rien ne vérifie qu'une valeur vient bien du texte. Je mettrais une règle d'ancrage après l'extraction : une valeur de texte libre ou de choix doit se retrouver dans le texte (après normalisation), sinon elle repasse à `null`. Les champs obligatoires restés à `null` deviennent alors des questions à l'utilisateur, posées avec le champ `question` des JSON. Pour une phrase comme rb09, l'assistant poserait directement les questions du formulaire, sans extraction. La règle ne dépend pas du modèle et touche à la fois les valeurs déduites et celles inventées de toutes pièces.
 
-Cette règle a des limites. Elle marche pour le texte libre, mais pour les choix elle demanderait une table de synonymes : « admin » ne donne pas « administrateur » (da02), « élevée » ne correspond à « elevee » qu'en retirant les accents, et « other » ne donne pas « autre » (f19). Les dates restent hors de portée, puisqu'elles sont converties en AAAA-MM-JJ et ne se retrouvent jamais telles quelles dans le texte : la date inventée de rb09 lui échapperait.
+L'ancrage marche pour le texte libre. Pour les choix, il demanderait une table de synonymes : « admin » ne donne pas « administrateur » (da02), « élevée » ne correspond à « elevee » qu'en retirant les accents, et « other » ne donne pas « autre » (f19). Les dates lui échappent : elles sont converties en AAAA-MM-JJ et ne se retrouvent jamais telles quelles dans le texte, donc la date inventée de rb09 passerait.
