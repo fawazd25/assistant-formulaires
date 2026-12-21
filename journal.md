@@ -141,15 +141,17 @@ Pour qwen3, l'hallucination baisse nettement, surtout grâce au nom et à la gra
 | Exactitude, champs structurés | 0,98 [0,96 ; 1,00] | 0,99 [0,97 ; 1,00] | |
 | Exactitude, texte libre | 0,75 [0,63 ; 0,85] | 0,72 [0,59 ; 0,83] | |
 | Taux d'hallucination | 0,11 [0,04 ; 0,18] | 0,48 [0,29 ; 0,66] | −0,37 [−0,56 ; −0,18] |
-| Rappel des champs manquants | 0,89 [0,82 ; 0,96] | 0,52 [0,34 ; 0,71] | |
+| Précision des champs manquants | 1,00 [1,00 ; 1,00] | 0,92 [0,81 ; 1,00] | |
 | Documents à corriger | 0,44 [0,31 ; 0,60] | 0,58 [0,44 ; 0,73] | −0,13 [−0,29 ; +0,02] |
 | Latence médiane | 2,38 s | 1,74 s | |
+
+Je ne recopie pas le rappel des champs manquants : il vaut exactement 1 moins le taux d'hallucination (pour qwen3, 58/65 = 0,89 et 7/65 = 0,11), puisqu'un champ absent est soit laissé à null, soit rempli. La précision des manquants dit autre chose : quand qwen3 met null, le champ est toujours vraiment absent ; llama3.2 met parfois null sur une valeur écrite dans le texte.
 
 Sur les 15 PDF de test, qwen3:4b n'a aucun document à corriger ; llama3.2:3b en a 4 (0,27 [0,07 ; 0,53]).
 
 ### Exercice : quand un petit modèle suffit-il ?
 
-Un petit modèle suffit pour recopier des valeurs présentes dans le texte : les deux modèles sont à égalité sur l'exactitude (0,90 contre 0,89, écart apparié +0,01 [−0,03 ; +0,04]) et presque parfaits sur les champs structurés (0,98 et 0,99). Il ne suffit plus dès que des champs manquent : llama3.2:3b remplit 48 % des champs qui devraient rester vides, contre 11 % pour qwen3:4b, et c'est le seul écart dont la marge exclut zéro (−0,37 [−0,56 ; −0,18]). Les 0,6 s gagnées par llama3.2 ne compensent pas des valeurs inventées dont la plupart passent les règles (4 sur 30 seulement sont signalées). Ces conclusions valent pour 45 documents synthétiques, et l'écart sur les documents à corriger (−0,13 [−0,29 ; +0,02]) reste trop incertain pour conclure.
+Un petit modèle suffit pour recopier des valeurs présentes dans le texte : les deux modèles sont à égalité sur l'exactitude (0,90 contre 0,89, écart apparié +0,01 [−0,03 ; +0,04]) et presque parfaits sur les champs structurés (0,98 et 0,99). Il ne suffit plus dès que des champs manquent : llama3.2:3b remplit 48 % des champs qui devraient rester vides, contre 11 % pour qwen3:4b, et c'est, parmi les trois écarts appariés calculés, le seul dont la marge exclut zéro (−0,37 [−0,56 ; −0,18]). Les 0,6 s gagnées par llama3.2 ne compensent pas des valeurs inventées dont la plupart passent les règles (4 sur 30 seulement sont signalées). Ces conclusions valent pour 45 documents synthétiques, et l'écart sur les documents à corriger (−0,13 [−0,29 ; +0,02]) reste trop incertain pour conclure.
 
 ### Analyse d'erreurs du test (2026-12-21)
 
