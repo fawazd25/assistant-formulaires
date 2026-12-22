@@ -16,10 +16,15 @@ réglage, délimiter le choix a fait répondre « aucun » à une demande d'inci
 texte et la décision, jamais le texte ni les valeurs extraites.
 
     python api.py      # écoute sur 127.0.0.1:5050, journal dans journal_api.log
+
+Dans Docker (voir le Dockerfile), gunicorn sert application() ; les variables
+d'environnement API_JOURNAL et OLLAMA_HOST fixent le journal et l'adresse
+d'Ollama (le client ollama lit OLLAMA_HOST tout seul).
 """
 import hashlib
 import json
 import logging
+import os
 
 import pymupdf
 from flask import Flask, jsonify, request
@@ -34,7 +39,7 @@ MODELE = "qwen3:4b"
 THINK = False
 STATUT = STATUT_BROUILLON
 TAILLE_MAX = 2 * 1024 * 1024  # 2 Mo par requête, PDF compris
-JOURNAL = "journal_api.log"
+JOURNAL = os.environ.get("API_JOURNAL", "journal_api.log")
 ROUTES = {"/choisir", "/extraire"}
 PORT = 5050  # pas 5000 : sur macOS, AirPlay écoute déjà ce port
 
@@ -171,9 +176,21 @@ def erreur_interne(e: Exception):
     return erreur(500)
 
 
+def configurer_journal():
+    """Envoie le journal dans le fichier JOURNAL (une seule fois)."""
+    if not any(isinstance(g, logging.FileHandler) for g in journal.handlers):
+        gestionnaire = logging.FileHandler(JOURNAL, encoding="utf-8")
+        gestionnaire.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+        journal.addHandler(gestionnaire)
+        journal.setLevel(logging.INFO)
+
+
+def application():
+    """Point d'entrée de gunicorn (gunicorn "api:application()") : l'app, journal configuré."""
+    configurer_journal()
+    return app
+
+
 if __name__ == "__main__":
-    gestionnaire = logging.FileHandler(JOURNAL, encoding="utf-8")
-    gestionnaire.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
-    journal.addHandler(gestionnaire)
-    journal.setLevel(logging.INFO)
+    configurer_journal()
     app.run(host="127.0.0.1", port=PORT, debug=False)

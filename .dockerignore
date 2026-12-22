@@ -1,0 +1,7 @@
+# Seuls requirements-api.txt, api.py, assistant/ et formulaires/ vont dans l'image
+*
+!requirements-api.txt
+!api.py
+!assistant/
+!formulaires/
+assistant/__pycache__
