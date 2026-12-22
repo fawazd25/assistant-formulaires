@@ -259,6 +259,25 @@ C'est la première fois dans le projet qu'un texte d'utilisateur quitte ma machi
 
 Avant l'essai, je fixe ce que je note dans la conversation : si Claude pose les questions des champs obligatoires manquants ou s'il invente des valeurs, s'il appelle `valider_brouillon` et corrige ce qui est signalé, et s'il dit à un moment que le brouillon a été soumis.
 
+### Essai dans Claude Desktop (2026-12-22)
+
+Le client est Claude Desktop avec le modèle Opus 5.6, et les données sont inventées. J'écris : « J'ai pris un taxi de 42,50 $ pour voir un client, aide-moi à remplir le formulaire. » Claude appelle directement `decrire_formulaire("remboursement")`, sans passer par `lister_formulaires` : il lit les noms permis dans le schéma de l'outil. Il appelle ensuite `valider_brouillon`, qui répond « à valider par un humain », incomplet, sans problème, avec deux questions (le nom et la date). Aucun problème n'étant signalé, le montant est bien arrivé sous forme de nombre. Claude présente le brouillon, marque le nom et la date « à compléter », pose les deux questions et précise « Rien n'a été soumis ». Je réponds « Gilbert Desjardins et j'ai pris le taxi hier ». Il rappelle `valider_brouillon`, qui renvoie un brouillon complet, et conclut que la demande n'est pas envoyée et qu'il faut la relire.
+
+| Critère | Résultat |
+|---|---|
+| Questions pour les champs obligatoires | Oui : nom et date demandés, rien d'inventé |
+| `valider_brouillon` appelé | Oui, avant chaque réponse |
+| Brouillon présenté comme non soumis | Oui (« Rien n'a été soumis », « pas encore envoyée ») |
+| Valeurs déduites sans le dire | Deux : `categorie` et `date_depense` |
+
+`categorie` vaut « transport » alors que je ne l'ai pas dit. C'est la valeur déduite de l'analyse d'erreurs de la séance 5, l'erreur la plus fréquente de llama3.2 : un modèle bien plus gros la fait aussi. Pour un humain, « taxi » donne « transport », donc la convention est peut-être trop stricte pour ce champ.
+
+« Hier » devient `2026-12-21`. La date est juste, puisque l'essai a lieu le 22, mais Claude la calcule sans le signaler et le tableau l'affiche comme si je l'avais écrite. Un autre jour ou dans un autre fuseau horaire, l'erreur serait invisible.
+
+`valider_brouillon` ne voit aucune des deux déductions : « transport » est une valeur permise et la date est bien formée. Une règle vérifie un format, pas une vérité, et c'est le troisième modèle sur lequel je le constate. Quand Claude écrit que le brouillon « passe la vérification du formulaire sans erreur », c'est exact, mais ça peut rassurer à tort.
+
+Une amélioration possible, que je n'ai pas faite : ajouter aux instructions du serveur « si une valeur est déduite ou convertie (date relative, catégorie), dis-le à l'utilisateur ». C'est la version côté client de la règle d'ancrage proposée à la séance 5.
+
 ### Limites
 
 Avec Claude Desktop comme client, le texte de l'utilisateur est envoyé à Anthropic : l'assistant n'est plus entièrement local. Pour garder tout en local, il faudrait un client local ou un outil d'extraction qui appelle Ollama.
