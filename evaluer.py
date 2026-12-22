@@ -4,6 +4,7 @@
     python evaluer.py --test   # test (30 phrases + 15 PDF), UNE SEULE FOIS
     python evaluer.py --delimite extraction   # réglage, défense de la séance 6 sur l'extraction
     python evaluer.py --delimite tout         # réglage, défense sur le choix et l'extraction
+    python evaluer.py --tableau fr            # tableau du README, lu dans resultats/test.json (aucun modèle)
 
 Pour chaque modèle et chaque corpus : exactitude par champ, taux d'hallucination,
 précision et rappel des champs manquants, latence médiane, part des documents
@@ -236,6 +237,49 @@ def charger_corpus(partie: str) -> dict[str, list[dict]]:
     return corpus
 
 
+# ---------- Tableau du README (lit resultats/test.json, n'appelle aucun modèle) ----------
+
+LIGNES_TABLEAU = [
+    ("exactitude_par_champ", "Exactitude par champ", "Field accuracy"),
+    ("exactitude_structures", "Exactitude, champs structurés", "Accuracy, structured fields"),
+    ("exactitude_texte_libre", "Exactitude, texte libre", "Accuracy, free text"),
+    ("taux_hallucination", "Taux d'hallucination", "Hallucination rate"),
+    ("precision_manquants", "Précision des champs manquants", "Missing-field precision"),
+    ("part_a_corriger", "Documents à corriger", "Documents needing correction"),
+    ("latence_mediane_s", "Latence médiane", "Median latency"),
+]
+
+
+def _nombre(x: float, langue: str, signe: bool = False) -> str:
+    texte = f"{x:+.2f}" if signe else f"{x:.2f}"
+    texte = texte.replace("-", "−")  # vrai signe moins
+    return texte.replace(".", ",") if langue == "fr" else texte
+
+
+def _avec_marge(valeur: float, ic: list[float], langue: str, signe: bool = False) -> str:
+    sep = " ; " if langue == "fr" else ", "
+    return f"{_nombre(valeur, langue, signe)} [{_nombre(ic[0], langue, signe)}{sep}{_nombre(ic[1], langue, signe)}]"
+
+
+def tableau_markdown(resultats: dict, langue: str = "fr") -> str:
+    """Le tableau de l'ensemble du test, avec marges à 95 % et écart apparié."""
+    corpus = resultats["corpus"]["ensemble"]
+    a, b = corpus["ecart"]["entre"]
+    n = len(corpus[a]["documents"])
+    titre = f"Ensemble ({n} documents)" if langue == "fr" else f"All ({n} documents)"
+    ecart = f"Écart apparié {a} − {b}" if langue == "fr" else f"Paired difference {a} − {b}"
+    lignes = [f"| {titre} | {a} | {b} | {ecart} |", "|---|---|---|---|"]
+    for cle, fr, en in LIGNES_TABLEAU:
+        cellules = []
+        for modele in (a, b):
+            m, ic = corpus[modele]["metriques"][cle], corpus[modele]["ic95"][cle]
+            cellules.append(f"{_nombre(m, langue)} s" if cle == "latence_mediane_s" else _avec_marge(m, ic, langue))
+        e = corpus["ecart"].get(cle)
+        cellules.append(_avec_marge(e["ecart"], e["ic95"], langue, signe=True) if e else "")
+        lignes.append(f"| {fr if langue == 'fr' else en} | " + " | ".join(cellules) + " |")
+    return "\n".join(lignes)
+
+
 # ---------- Programme ----------
 
 def _afficher(m: dict, ic: dict, docs: list[dict]) -> None:
@@ -252,7 +296,12 @@ def main() -> None:
     parseur.add_argument("--test", action="store_true", help="évaluer sur le test (une seule fois)")
     parseur.add_argument("--delimite", choices=["extraction", "tout"],
                          help="document entre balises (séance 6), sur le réglage seulement")
+    parseur.add_argument("--tableau", choices=["fr", "en"],
+                         help="écrit le tableau du README à partir de resultats/test.json, sans modèle")
     args = parseur.parse_args()
+    if args.tableau:
+        print(tableau_markdown(json.loads(SORTIE_TEST.read_text(encoding="utf-8")), args.tableau))
+        return
     if args.test and args.delimite:
         raise SystemExit("Refusé : le test est figé ; la délimitation se mesure sur le réglage.")
     partie = "test" if args.test else "reglage"

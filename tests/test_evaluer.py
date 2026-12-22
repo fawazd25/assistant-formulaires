@@ -100,3 +100,32 @@ def test_bootstrap_ecart_apparie_nul_pour_deux_modeles_identiques():
     docs = _docs([1, 0, 1, 1])
     e = bootstrap_ecart(docs, docs, tirages=500)
     assert e["exactitude_par_champ"] == {"ecart": 0.0, "ic95": [0.0, 0.0]}
+
+
+def test_tableau_markdown_depuis_les_resultats():
+    from evaluer import tableau_markdown
+    metriques = {cle: 0.5 for cle, _, _ in __import__("evaluer").LIGNES_TABLEAU}
+    ic = {cle: [0.25, 0.75] for cle in metriques}
+    modele = {"metriques": metriques, "ic95": ic, "documents": [{}] * 3}
+    resultats = {"corpus": {"ensemble": {"a": modele, "b": modele, "ecart": {
+        "entre": ["a", "b"], "taux_hallucination": {"ecart": -0.1, "ic95": [-0.2, 0.05]}}}}}
+    fr = tableau_markdown(resultats, "fr")
+    assert fr.splitlines()[0] == "| Ensemble (3 documents) | a | b | Écart apparié a − b |"
+    assert "| Taux d'hallucination | 0,50 [0,25 ; 0,75] | 0,50 [0,25 ; 0,75] | −0,10 [−0,20 ; +0,05] |" in fr
+    assert "| Latence médiane | 0,50 s | 0,50 s |  |" in fr
+    assert "| Hallucination rate | 0.50 [0.25, 0.75] | 0.50 [0.25, 0.75] | −0.10 [−0.20, +0.05] |" in tableau_markdown(resultats, "en")
+
+
+@pytest.mark.parametrize("langue", ["fr", "en"])
+def test_tableaux_du_readme_viennent_du_script(langue):
+    """Le tableau du README doit être la sortie exacte de « python evaluer.py --tableau »."""
+    import json
+    from pathlib import Path
+
+    from evaluer import SORTIE_TEST, tableau_markdown
+    racine = Path(__file__).resolve().parent.parent
+    readme = (racine / "README.md").read_text(encoding="utf-8")
+    debut, fin = f"<!-- tableau:{langue} -->\n", f"\n<!-- /tableau:{langue} -->"
+    dans_le_readme = readme[readme.index(debut) + len(debut):readme.index(fin)]
+    resultats = json.loads((racine / SORTIE_TEST).read_text(encoding="utf-8"))
+    assert dans_le_readme == tableau_markdown(resultats, langue)
