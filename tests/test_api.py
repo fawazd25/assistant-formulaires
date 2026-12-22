@@ -50,7 +50,7 @@ def extraction_simulee(valide=True, **valeurs):
 def test_choisir_texte(client):
     with choix_simule() as appel:
         r = client.post("/choisir", json={"texte": TEXTE})
-    assert appel.call_args.kwargs["delimiter"] is True
+    assert "delimiter" not in appel.call_args.kwargs  # choix sans balises, voir le docstring de api.py
     assert r.status_code == 200
     assert r.get_json() == {"statut": "à valider par un humain", "formulaire": "remboursement", "confiance": 0.97}
 

@@ -8,8 +8,11 @@ dans « fichier ». /extraire demande aussi « formulaire » (champ JSON ou de
 formulaire). La réponse est toujours un brouillon marqué
 "statut": "à valider par un humain" : l'API ne soumet jamais rien.
 
-Le modèle est qwen3:4b, celui retenu à la séance 5, avec la défense de la
-séance 6 (document entre balises) pour le choix comme pour l'extraction. Le journal garde l'empreinte SHA-256 du
+Le modèle est qwen3:4b, celui retenu à la séance 5. L'extraction utilise la
+défense de la séance 6 (document entre balises), pas le choix : sur le
+réglage, délimiter le choix a fait répondre « aucun » à une demande d'incident
+(in06), et aucune injection visant le choix n'a été mesurée
+(python evaluer.py --delimite extraction / tout). Le journal garde l'empreinte SHA-256 du
 texte et la décision, jamais le texte ni les valeurs extraites.
 
     python api.py      # écoute sur 127.0.0.1:5050, journal dans journal_api.log
@@ -109,7 +112,7 @@ def route_choisir():
     texte = None
     try:
         texte, _ = lire_entree()
-        choix, confiance, valide = choisir_avec_confiance(texte, MODELE, THINK, delimiter=True)
+        choix, confiance, valide = choisir_avec_confiance(texte, MODELE, THINK)
     except ErreurEntree as e:
         noter(texte, e.code)
         return erreur(e.code)
