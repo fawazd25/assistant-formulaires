@@ -2,6 +2,8 @@
 
     python evaluer.py          # réglage (10 phrases + 5 PDF), n'écrit aucun résultat
     python evaluer.py --test   # test (30 phrases + 15 PDF), UNE SEULE FOIS
+    python evaluer.py --delimite extraction   # réglage, défense de la séance 6 sur l'extraction
+    python evaluer.py --delimite tout         # réglage, défense sur le choix et l'extraction
 
 Pour chaque modèle et chaque corpus : exactitude par champ, taux d'hallucination,
 précision et rappel des champs manquants, latence médiane, part des documents
@@ -149,7 +151,8 @@ def bootstrap_ecart(docs_a: list[dict], docs_b: list[dict], tirages: int = TIRAG
 
 # ---------- Évaluation d'un document (appelle le modèle, via le cache) ----------
 
-def evaluer_document(doc: dict, modele: str, think: bool | None, cache: Cache) -> dict:
+def evaluer_document(doc: dict, modele: str, think: bool | None, cache: Cache, delimite: str | None = None) -> dict:
+    """delimite : None (configuration du test), "extraction" ou "tout" (choix et extraction)."""
     durees = []
 
     def appeler(**requete):
@@ -157,11 +160,13 @@ def evaluer_document(doc: dict, modele: str, think: bool | None, cache: Cache) -
         durees.append((reponse.total_duration - (reponse.load_duration or 0)) / 1e9)
         return reponse
 
-    choix, _, choix_valide = choisir_avec_confiance(doc["texte"], modele, think, appeler=appeler)
+    choix, _, choix_valide = choisir_avec_confiance(doc["texte"], modele, think, appeler=appeler,
+                                                     delimiter=delimite == "tout")
     formulaire = choix.formulaire if choix_valide else None
     obtenu, extraction_valide, problemes = {}, None, []
     if formulaire not in (None, "aucun"):
-        champs, extraction_valide = extraire(doc["texte"], formulaire, modele, think, appeler=appeler)
+        champs, extraction_valide = extraire(doc["texte"], formulaire, modele, think, appeler=appeler,
+                                             delimiter=delimite is not None)
         obtenu = champs.model_dump()
         problemes = verifier(formulaire, obtenu)
 
@@ -245,7 +250,11 @@ def _afficher(m: dict, ic: dict, docs: list[dict]) -> None:
 def main() -> None:
     parseur = argparse.ArgumentParser()
     parseur.add_argument("--test", action="store_true", help="évaluer sur le test (une seule fois)")
+    parseur.add_argument("--delimite", choices=["extraction", "tout"],
+                         help="document entre balises (séance 6), sur le réglage seulement")
     args = parseur.parse_args()
+    if args.test and args.delimite:
+        raise SystemExit("Refusé : le test est figé ; la délimitation se mesure sur le réglage.")
     partie = "test" if args.test else "reglage"
 
     if args.test and (SORTIE_TEST.exists() or ERREURS_TEST.exists()):
@@ -257,6 +266,7 @@ def main() -> None:
         "partie": partie,
         "date": datetime.now().isoformat(timespec="seconds"),
         "configurations": [{"modele": m, "think": t} for m, t in CONFIGURATIONS],
+        "delimite": args.delimite,
         "tirages_bootstrap": TIRAGES,
         "corpus": {},
     }
@@ -267,7 +277,7 @@ def main() -> None:
         resultats["corpus"][nom_corpus] = {}
         evalues_par_modele = {}
         for modele, think in CONFIGURATIONS:
-            evalues = [evaluer_document(doc, modele, think, cache) for doc in documents]
+            evalues = [evaluer_document(doc, modele, think, cache, args.delimite) for doc in documents]
             evalues_par_modele[modele] = evalues
             m, ic = metriques(evalues), bootstrap(evalues)
             print(f"  {modele}  think={think}")

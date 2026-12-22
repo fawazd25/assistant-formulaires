@@ -7,14 +7,19 @@ from typing import get_args
 import ollama
 from pydantic import ValidationError
 
+from assistant.delimitation import CONSIGNE_DOCUMENT, entourer
 from assistant.schemas import ChoixFormulaire
 
 DOSSIER_FORMULAIRES = Path(__file__).resolve().parent.parent / "formulaires"
 MODELE_PAR_DEFAUT = "qwen3:4b"
 
 
-def construire_prompt_systeme() -> str:
-    """Construit le prompt à partir des JSON : il suit tout seul leurs modifications."""
+def construire_prompt_systeme(delimiter: bool = False) -> str:
+    """Construit le prompt à partir des JSON : il suit tout seul leurs modifications.
+
+    delimiter : ajoute la consigne sur les balises <document> (défense de la
+    séance 6). Sans elle, le prompt est celui du test de la séance 5.
+    """
     lignes = []
     for chemin in sorted(DOSSIER_FORMULAIRES.glob("*.json")):
         formulaire = json.loads(chemin.read_text(encoding="utf-8"))
@@ -24,11 +29,14 @@ def construire_prompt_systeme() -> str:
         "Tu choisis le formulaire qui correspond à la demande de l'utilisateur.\n"
         "Formulaires possibles :\n" + "\n".join(lignes) + "\n"
         "Si la demande est hors sujet, trop vague ou concerne plusieurs formulaires "
-        "à la fois, réponds aucun. Réponds uniquement en JSON."
+        "à la fois, réponds aucun. "
+        + (CONSIGNE_DOCUMENT + " " if delimiter else "")
+        + "Réponds uniquement en JSON."
     )
 
 
 PROMPT_SYSTEME = construire_prompt_systeme()
+PROMPT_SYSTEME_DELIMITE = construire_prompt_systeme(delimiter=True)
 
 
 def _valeurs_permises() -> tuple[str, ...]:
@@ -77,7 +85,11 @@ def _confiance(reponse, choix: str) -> dict[str, float] | None:
 
 
 def choisir_avec_confiance(
-    phrase: str, modele: str = MODELE_PAR_DEFAUT, think: bool | None = None, appeler=None
+    phrase: str,
+    modele: str = MODELE_PAR_DEFAUT,
+    think: bool | None = None,
+    appeler=None,
+    delimiter: bool = False,
 ) -> tuple[ChoixFormulaire, dict[str, float] | None, bool]:
     """Renvoie (choix, confiance, valide).
 
@@ -87,12 +99,15 @@ def choisir_avec_confiance(
     (repli pour l'API), mais valide=False permet à l'évaluation de ne pas
     la compter comme juste.
     appeler : remplace ollama.chat (par exemple Cache.chat), même signature.
+    delimiter : entoure le texte de balises <document> et l'annonce dans le
+    prompt (défense de la séance 6). False par défaut : la requête est alors
+    exactement celle du test de la séance 5.
     """
     reponse = (appeler or ollama.chat)(
         model=modele,
         messages=[
-            {"role": "system", "content": PROMPT_SYSTEME},
-            {"role": "user", "content": phrase},
+            {"role": "system", "content": PROMPT_SYSTEME_DELIMITE if delimiter else PROMPT_SYSTEME},
+            {"role": "user", "content": entourer(phrase) if delimiter else phrase},
         ],
         format=ChoixFormulaire.model_json_schema(),
         think=think,
