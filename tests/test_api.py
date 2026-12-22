@@ -48,8 +48,9 @@ def extraction_simulee(valide=True, **valeurs):
 # ---------- /choisir ----------
 
 def test_choisir_texte(client):
-    with choix_simule():
+    with choix_simule() as appel:
         r = client.post("/choisir", json={"texte": TEXTE})
+    assert appel.call_args.kwargs["delimiter"] is True
     assert r.status_code == 200
     assert r.get_json() == {"statut": "à valider par un humain", "formulaire": "remboursement", "confiance": 0.97}
 
@@ -128,7 +129,6 @@ def test_pdf_sans_texte(client):
 
 @pytest.mark.parametrize("nom, type_, contenu", [
     ("doc.txt", "application/pdf", pdf("x")),          # mauvaise extension
-    ("doc.pdf", "text/plain", pdf("x")),               # mauvais type annoncé
     ("doc.pdf", "application/pdf", b"MZ\x90\x00exe"),  # pas la signature %PDF-
 ])
 def test_type_de_fichier_refuse(client, nom, type_, contenu):
@@ -136,6 +136,13 @@ def test_type_de_fichier_refuse(client, nom, type_, contenu):
         r = client.post("/choisir", **envoi(contenu, nom, type_))
     assert r.status_code == 415
     appel.assert_not_called()
+
+
+def test_type_annonce_ignore(client):
+    # Le type annoncé ne prouve rien : un vrai PDF en octet-stream est accepté
+    with choix_simule():
+        r = client.post("/choisir", **envoi(pdf("Demande de remboursement"), type_="application/octet-stream"))
+    assert r.status_code == 200
 
 
 def test_pdf_corrompu(client):
@@ -177,6 +184,13 @@ def test_journal_empreinte_jamais_le_texte(client, journal):
     assert lignes[-1]["formulaire"] == "remboursement" and lignes[-1]["code"] == 200
     tout = journal.text
     assert TEXTE not in tout and "Ana Silva" not in tout and "42.5" not in tout
+
+
+def test_journal_ne_recopie_pas_une_adresse_inconnue(client, journal):
+    client.post("/Ana-Silva-42-50")
+    ligne = json.loads(journal.records[-1].getMessage())
+    assert ligne["route"] == "inconnue" and ligne["code"] == 404
+    assert "Ana" not in journal.text
 
 
 def test_journal_note_aussi_les_refus(client, journal):

@@ -9,7 +9,7 @@ formulaire). La réponse est toujours un brouillon marqué
 "statut": "à valider par un humain" : l'API ne soumet jamais rien.
 
 Le modèle est qwen3:4b, celui retenu à la séance 5, avec la défense de la
-séance 6 (document entre balises). Le journal garde l'empreinte SHA-256 du
+séance 6 (document entre balises) pour le choix comme pour l'extraction. Le journal garde l'empreinte SHA-256 du
 texte et la décision, jamais le texte ni les valeurs extraites.
 
     python api.py      # écoute sur 127.0.0.1:5050, journal dans journal_api.log
@@ -32,6 +32,7 @@ THINK = False
 STATUT = "à valider par un humain"
 TAILLE_MAX = 2 * 1024 * 1024  # 2 Mo par requête, PDF compris
 JOURNAL = "journal_api.log"
+ROUTES = {"/choisir", "/extraire"}
 PORT = 5050  # pas 5000 : sur macOS, AirPlay écoute déjà ce port
 
 app = Flask(__name__)
@@ -62,20 +63,25 @@ def empreinte(texte: str) -> str:
     return hashlib.sha256(texte.encode()).hexdigest()
 
 
-def noter(route: str, texte: str | None, code: int, **decision):
+def route_notee() -> str:
+    """La route pour le journal : l'adresse vient de l'appelant, on n'y recopie que nos routes."""
+    return request.path if request.path in ROUTES else "inconnue"
+
+
+def noter(texte: str | None, code: int, **decision):
     """Une ligne JSON par requête : jamais le texte, seulement son empreinte."""
-    ligne = {"route": route, "empreinte": empreinte(texte) if texte is not None else None, "code": code}
+    ligne = {"route": route_notee(), "empreinte": empreinte(texte) if texte is not None else None, "code": code}
     journal.info(json.dumps(ligne | decision, ensure_ascii=False))
 
 
 def texte_du_pdf(fichier) -> str:
-    """Vérifie que le fichier est un PDF (extension, type annoncé, signature) et lit son texte."""
+    """Vérifie que le fichier est un PDF (extension, signature %PDF-) et lit son texte.
+
+    Le type annoncé (Content-Type) n'est pas vérifié : l'appelant le choisit, et
+    certains clients envoient un vrai PDF en application/octet-stream.
+    """
     contenu = fichier.read()
-    if (
-        not (fichier.filename or "").lower().endswith(".pdf")
-        or fichier.mimetype != "application/pdf"
-        or not contenu.startswith(b"%PDF-")
-    ):
+    if not (fichier.filename or "").lower().endswith(".pdf") or not contenu.startswith(b"%PDF-"):
         raise ErreurEntree(415)
     try:
         with pymupdf.open(stream=contenu, filetype="pdf") as doc:
@@ -103,12 +109,12 @@ def route_choisir():
     texte = None
     try:
         texte, _ = lire_entree()
-        choix, confiance, valide = choisir_avec_confiance(texte, MODELE, THINK)
+        choix, confiance, valide = choisir_avec_confiance(texte, MODELE, THINK, delimiter=True)
     except ErreurEntree as e:
-        noter("/choisir", texte, e.code)
+        noter(texte, e.code)
         return erreur(e.code)
     formulaire = choix.formulaire if valide else "aucun"
-    noter("/choisir", texte, 200, formulaire=formulaire, valide=valide)
+    noter(texte, 200, formulaire=formulaire, valide=valide)
     return jsonify({
         "statut": STATUT,
         "formulaire": formulaire,
@@ -126,7 +132,7 @@ def route_extraire():
             raise ErreurEntree(400)
         champs, valide = extraire(texte, formulaire, MODELE, THINK, delimiter=True)
     except ErreurEntree as e:
-        noter("/extraire", texte, e.code)
+        noter(texte, e.code)
         return erreur(e.code)
     valeurs = champs.model_dump()
     problemes = verifier(formulaire, valeurs)
@@ -137,7 +143,7 @@ def route_extraire():
         for c in charger_formulaire(formulaire)["champs"]
         if c["obligatoire"] and valeurs[c["nom"]] is None
     }
-    noter("/extraire", texte, 200, formulaire=formulaire, valide=valide,
+    noter(texte, 200, formulaire=formulaire, valide=valide,
           champs_remplis=sum(v is not None for v in valeurs.values()), problemes=len(problemes))
     return jsonify({
         "statut": STATUT,
@@ -155,14 +161,14 @@ def erreur(code: int):
 @app.errorhandler(HTTPException)
 def erreur_http(e: HTTPException):
     # 404, 405, 413 (MAX_CONTENT_LENGTH) : message fixe, sans la description de Werkzeug
-    noter(request.path, None, e.code)
+    noter(None, e.code)
     return erreur(e.code if e.code in MESSAGES else 400)
 
 
 @app.errorhandler(Exception)
 def erreur_interne(e: Exception):
     # Modèle injoignable, bogue… : seul le type de l'exception va au journal
-    noter(request.path, None, 500, exception=type(e).__name__)
+    noter(None, 500, exception=type(e).__name__)
     return erreur(500)
 
 
