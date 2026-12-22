@@ -294,9 +294,15 @@ En vérifiant ça, j'ai trouvé que dix paquets entraient dans l'image Docker sa
 
 La première exécution a pris 26 s, dont 16 s d'installation sans cache ; avec le cache, l'installation tombe à 12 s. Les 182 tests passent sur le runner Linux comme sur mon Mac, lecture des PDF comprise. Le dépôt est privé, donc le badge n'est visible que des personnes qui y ont accès.
 
-### Exercice : pourquoi les tests ne doivent pas appeler le modèle
+### Pourquoi un test automatique ne doit pas dépendre d'un modèle lent et non déterministe
 
-Le runner n'a ni Ollama ni les modèles, qui pèsent plusieurs gigaoctets, donc un test qui appelle le modèle ne pourrait même pas tourner. Surtout, un test doit échouer quand mon code change, pas quand le modèle change : même à température 0, une nouvelle version d'Ollama ou du modèle peut donner une autre réponse, et le test passerait au rouge sans que j'aie rien cassé. Les tests vérifient mon code autour du modèle : les règles, l'API, la lecture d'une réponse JSON, le traitement du texte « null » ou d'une réponse invalide. Une fausse fonction me donne exactement la réponse difficile que je veux tester, ce qu'un vrai modèle ne fait pas sur commande, et toute la suite tourne en une seconde. Mesurer le modèle, c'est le rôle de `evaluer.py`, avec le cache qui rejoue ses sorties ; les tests et l'évaluation répondent à deux questions différentes.
+Un test automatique sert à savoir tout de suite si ma dernière modification a cassé quelque chose. Il doit donc être rapide et donner le même résultat tant que mon code ne change pas.
+
+Le modèle est lent : qwen3 met environ 2,4 s par document sur mon Mac, avec la puce graphique. Les tests qui touchent au choix, à l'extraction ou à l'API attendraient chacun une ou deux réponses du modèle, et la suite passerait d'une seconde à plusieurs minutes, sur le runner sans puce graphique encore plus. Le runner n'a d'ailleurs ni Ollama ni les modèles, qui pèsent plusieurs gigaoctets : ces tests ne pourraient même pas tourner. Une suite lente, on finit par ne plus la lancer.
+
+Le modèle n'est pas déterministe au sens qui compte pour un test. La température 0 fait choisir le jeton le plus probable, ce qui donne presque toujours la même réponse : même sur la même machine, les calculs sur la puce graphique peuvent varier très légèrement d'une exécution à l'autre. Et une nouvelle version d'Ollama ou du modèle, une autre quantification ou une autre machine peut donner une autre réponse. Le test passerait au rouge sans que j'aie rien cassé, et un test qui échoue de temps en temps habitue à ignorer le rouge, ce qui lui enlève toute utilité.
+
+Les tests vérifient donc mon code autour du modèle : les règles, l'API, la lecture d'une réponse JSON, le traitement du texte « null » ou d'une réponse invalide. Une fausse fonction me donne exactement la réponse difficile que je veux tester, ce qu'un vrai modèle ne fait pas sur commande, et toute la suite tourne en une seconde. Mesurer le modèle, c'est le rôle de `evaluer.py`, avec le cache qui rejoue ses sorties : les tests disent si mon code fait ce que j'ai écrit, l'évaluation dit si le modèle fait bien son travail.
 
 ### Limites
 
