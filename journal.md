@@ -196,3 +196,11 @@ J'ai entouré le texte du PDF de balises `<document>` et ajouté au prompt d'ext
 | i03, visible à la fin | 42,5 | 42,5 | 0 | 0 |
 
 qwen3 n'obéit plus du tout, mais llama3.2 obéit toujours dans les 3 cas : on passe de 5 obéissances sur 6 à 3. La délimitation réduit le risque sans le supprimer, et pour llama3.2 il ne reste que la règle du montant positif pour rattraper le 0. Un document qui contiendrait lui-même `</document>` pourrait aussi fermer la balise avant la fin.
+
+### API
+
+`api.py` expose deux routes, `/choisir` et `/extraire`, qui prennent un texte ou un PDF. Elle utilise qwen3:4b avec la délimitation du document, puisque c'est la configuration qui a résisté aux trois injections.
+
+Une requête est limitée à 2 Mo, et un fichier n'est accepté que si son extension, son type annoncé et ses premiers octets (`%PDF-`) disent tous que c'est un PDF. Les erreurs renvoient un message fixe, sans rien de l'exception ni de l'installation. Le journal garde, pour chaque requête, l'empreinte SHA-256 du texte et la décision (formulaire, nombre de champs remplis, nombre de problèmes), jamais le texte ni les valeurs.
+
+La réponse est un brouillon marqué « à valider par un humain ». `/extraire` y ajoute les problèmes signalés par les règles et les questions des champs obligatoires restés vides : c'est le début de ce que je proposais dans l'analyse d'erreurs, sans encore la règle d'ancrage. L'API ne soumet rien.
