@@ -286,8 +286,20 @@ Avec f12 et i01, le conteneur donne les mêmes réponses qu'en local, et le jour
 
 Je voulais monter un dossier du projet pour garder le journal, mais macOS refuse à Docker l'accès au dossier Documents. J'utilise plutôt un volume nommé, `assistant-journaux`, que Docker gère lui-même et qui survit au conteneur. Deux workers gunicorn écrivent dans ce même fichier, ce qui passe avec des lignes courtes mais pourrait les entrelacer sous forte charge ; de toute façon, Ollama traite une requête à la fois sur le Mac, et le second worker ne fait qu'attendre.
 
+### GitHub Actions
+
+`.github/workflows/tests.yml` installe les dépendances et lance `pytest` à chaque envoi. Je voulais une liste réduite de dépendances pour les tests, sans onnxruntime ni pymupdf4llm, mais c'est impossible : pymupdf 2.3 les exige lui-même, avec pymupdf_layout et numpy. Le workflow installe donc tout `requirements.txt`, avec le cache pip.
+
+En vérifiant ça, j'ai trouvé que dix paquets entraient dans l'image Docker sans version figée, et que protobuf y était déjà en 7.37.1 contre 7.37.0 dans mon `.venv` : la limite des deux listes de versions s'était produite le jour même. `requirements-api.txt` fige maintenant toutes les dépendances, et un test échoue si une version y diffère de `requirements.txt`. Sur une branche jetable où j'ai remis protobuf 7.37.1, la CI est passée au rouge avec le nom du paquet.
+
+La première exécution a pris 26 s, dont 16 s d'installation sans cache ; avec le cache, l'installation tombe à 12 s. Les 182 tests passent sur le runner Linux comme sur mon Mac, lecture des PDF comprise. Le dépôt est privé, donc le badge n'est visible que des personnes qui y ont accès.
+
+### Exercice : pourquoi les tests ne doivent pas appeler le modèle
+
+Le runner n'a ni Ollama ni les modèles, qui pèsent plusieurs gigaoctets, donc un test qui appelle le modèle ne pourrait même pas tourner. Surtout, un test doit échouer quand mon code change, pas quand le modèle change : même à température 0, une nouvelle version d'Ollama ou du modèle peut donner une autre réponse, et le test passerait au rouge sans que j'aie rien cassé. Les tests vérifient mon code autour du modèle : les règles, l'API, la lecture d'une réponse JSON, le traitement du texte « null » ou d'une réponse invalide. Une fausse fonction me donne exactement la réponse difficile que je veux tester, ce qu'un vrai modèle ne fait pas sur commande, et toute la suite tourne en une seconde. Mesurer le modèle, c'est le rôle de `evaluer.py`, avec le cache qui rejoue ses sorties ; les tests et l'évaluation répondent à deux questions différentes.
+
 ### Limites
 
 Avec Claude Desktop comme client, le texte de l'utilisateur est envoyé à Anthropic : l'assistant n'est plus entièrement local. Pour garder tout en local, il faudrait un client local ou un outil d'extraction qui appelle Ollama.
 
-Les versions des dépendances sont écrites deux fois, dans `requirements.txt` pour mon environnement et dans `requirements-api.txt` pour l'image. Si je mets à jour l'une sans l'autre, l'image et mon `.venv` divergeront.
+Les versions des dépendances sont écrites deux fois, dans `requirements.txt` pour mon environnement et dans `requirements-api.txt` pour l'image. Un test vérifie maintenant qu'elles concordent, mais il faut toujours mettre à jour les deux fichiers à la main.
