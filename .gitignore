@@ -13,3 +13,6 @@ __pycache__/
 # macOS
 .DS_Store
 .idea/
+
+# Journal de l API (empreintes et décisions)
+journal_api.log
