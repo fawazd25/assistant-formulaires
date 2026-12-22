@@ -27,12 +27,12 @@ from werkzeug.exceptions import HTTPException
 
 from assistant.choisir import choisir_avec_confiance
 from assistant.extraire import extraire
-from assistant.regles import charger_formulaire, verifier
+from assistant.regles import STATUT_BROUILLON, questions_manquantes, verifier
 from assistant.schemas import CHAMPS_PAR_FORMULAIRE
 
 MODELE = "qwen3:4b"
 THINK = False
-STATUT = "à valider par un humain"
+STATUT = STATUT_BROUILLON
 TAILLE_MAX = 2 * 1024 * 1024  # 2 Mo par requête, PDF compris
 JOURNAL = "journal_api.log"
 ROUTES = {"/choisir", "/extraire"}
@@ -141,11 +141,7 @@ def route_extraire():
     problemes = verifier(formulaire, valeurs)
     if not valide:
         problemes.insert(0, "L'extraction n'a pas abouti : tous les champs sont à remplir.")
-    questions = {
-        c["nom"]: c["question"]
-        for c in charger_formulaire(formulaire)["champs"]
-        if c["obligatoire"] and valeurs[c["nom"]] is None
-    }
+    questions = questions_manquantes(formulaire, valeurs)
     noter(texte, 200, formulaire=formulaire, valide=valide,
           champs_remplis=sum(v is not None for v in valeurs.values()), problemes=len(problemes))
     return jsonify({

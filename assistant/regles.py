@@ -10,6 +10,7 @@ from datetime import date
 from pathlib import Path
 
 DOSSIER_FORMULAIRES = Path(__file__).resolve().parent.parent / "formulaires"
+STATUT_BROUILLON = "à valider par un humain"  # ni l'API ni le serveur MCP ne soumettent rien
 
 # Utilisés avec fullmatch : « $ » seul accepterait un retour à la ligne final
 MOTIF_DATE = re.compile(r"\d{4}-\d{2}-\d{2}")
@@ -72,3 +73,30 @@ def verifier(nom_formulaire: str, valeurs: dict) -> list[str]:
                 problemes.append(f"{nom} ({valeur}) doit être après {reference} ({valeur_ref})")
 
     return problemes
+
+
+def verifier_brouillon(nom_formulaire: str, valeurs: dict) -> list[str]:
+    """verifier(), plus les contrôles d'un brouillon qui ne vient pas de l'extraction.
+
+    Un client (par exemple un client MCP) peut envoyer n'importe quel
+    dictionnaire : des champs que le formulaire n'a pas, ou une valeur hors de
+    la liste d'un champ à choix. L'extraction ne produit pas ces erreurs (la
+    classe Pydantic les refuse), donc verifier() ne les cherche pas.
+    """
+    champs = charger_formulaire(nom_formulaire)["champs"]
+    connus = {c["nom"] for c in champs}
+    problemes = [f"{nom} : ce champ n'existe pas dans le formulaire" for nom in valeurs if nom not in connus]
+    for champ in champs:
+        valeur = valeurs.get(champ["nom"])
+        if champ["type"] == "choix" and valeur is not None and valeur not in champ["valeurs"]:
+            problemes.append(f"{champ['nom']} : « {valeur} » n'est pas parmi {', '.join(champ['valeurs'])}")
+    return problemes + verifier(nom_formulaire, {k: v for k, v in valeurs.items() if k in connus})
+
+
+def questions_manquantes(nom_formulaire: str, valeurs: dict) -> dict[str, str]:
+    """La question de chaque champ obligatoire resté vide, à poser à l'utilisateur."""
+    return {
+        c["nom"]: c["question"]
+        for c in charger_formulaire(nom_formulaire)["champs"]
+        if c["obligatoire"] and valeurs.get(c["nom"]) is None
+    }

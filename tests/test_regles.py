@@ -6,7 +6,8 @@ pour ne pas régler les règles sur les phrases de test.
 import pytest
 
 from assistant.regles import (
-    charger_formulaire, code_postal_valide, date_valide, montant_valide, verifier,
+    charger_formulaire, code_postal_valide, date_valide, montant_valide, questions_manquantes, verifier,
+    verifier_brouillon,
 )
 
 # --- Fonctions de base : valides, invalides, limites -------------------------
@@ -221,3 +222,26 @@ def test_valeurs_bizarres_sans_exception(valeur):
                         ("remboursement", REMBOURSEMENT_VALIDE)]:
         for champ in valide:
             verifier(nom, {**valide, champ: valeur})
+
+
+# --- Brouillon envoyé par un client (MCP) ------------------------------------
+
+def test_brouillon_champ_inconnu_et_choix_hors_liste():
+    problemes = verifier_brouillon("incident", {"gravite": "critique", "couleur": "rouge"})
+    assert "couleur : ce champ n'existe pas dans le formulaire" in problemes
+    assert any(p.startswith("gravite : « critique »") for p in problemes)
+
+
+def test_brouillon_reprend_les_regles_de_verifier():
+    problemes = verifier_brouillon("remboursement", {"montant": 0, "date_depense": "2027-02-30"})
+    assert problemes == verifier("remboursement", {"montant": 0, "date_depense": "2027-02-30"})
+
+
+def test_brouillon_valide_sans_probleme():
+    assert verifier_brouillon("incident", {"nom_complet": "Ana Silva", "gravite": "faible", "blesses": None}) == []
+
+
+def test_questions_des_obligatoires_vides():
+    questions = questions_manquantes("remboursement", {"nom_complet": "Ana Silva", "montant": None})
+    assert set(questions) == {"montant", "date_depense", "motif"}
+    assert questions["montant"] == "Quel est le montant à rembourser ?"
