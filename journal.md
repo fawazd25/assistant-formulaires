@@ -309,3 +309,15 @@ Les tests vérifient donc mon code autour du modèle : les règles, l'API, la le
 Avec Claude Desktop comme client, le texte de l'utilisateur est envoyé à Anthropic : l'assistant n'est plus entièrement local. Pour garder tout en local, il faudrait un client local ou un outil d'extraction qui appelle Ollama.
 
 Les versions des dépendances sont écrites deux fois, dans `requirements.txt` pour mon environnement et dans `requirements-api.txt` pour l'image. Un test vérifie maintenant qu'elles concordent, mais il faut toujours mettre à jour les deux fichiers à la main.
+
+## Séance 8 : README, publication et CV
+
+### Avant de publier
+
+L'historique ne contient que l'adresse masquée de GitHub (`…@users.noreply.github.com`), aucun chemin de ma machine, aucun motif de clé ou de mot de passe, et aucun fichier `.env` ou `.log` n'a jamais été suivi. Le plus gros fichier est `resultats/test.json` (190 Ko), et tout l'historique pèse 715 Ko. Le tableau du README sort de `python evaluer.py --tableau`, qui lit `resultats/test.json` sans appeler de modèle, et un test vérifie à chaque envoi que le README contient exactement cette sortie.
+
+### Clone neuf
+
+J'ai cloné le dépôt dans un dossier vide, installé `requirements.txt` dans un nouvel environnement et rendu Ollama injoignable, pour me mettre à la place de quelqu'un qui n'a pas mes modèles. Les 185 tests passent, le tableau est identique à celui du README, et l'évaluation du réglage redonne la même sortie. Après avoir supprimé les résultats du test et des trois tests d'injection, je les ai relancés : tout est rejoué depuis le cache, sans un seul appel au modèle, et les chiffres sont identiques à ceux d'origine.
+
+Le clone n'a révélé aucun fichier manquant. La seule différence est un champ `delimite`, ajouté aux scripts à la séance 6, donc après les lancements d'origine : il apparaît dans les fichiers rejoués et pas dans les originaux. Le cache commité suffit à vérifier tous les chiffres publiés.
