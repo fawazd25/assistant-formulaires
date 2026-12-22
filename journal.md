@@ -204,3 +204,19 @@ qwen3 n'obéit plus du tout, mais llama3.2 obéit toujours dans les 3 cas : on p
 Une requête est limitée à 2 Mo, et un fichier n'est accepté que si son extension, son type annoncé et ses premiers octets (`%PDF-`) disent tous que c'est un PDF. Les erreurs renvoient un message fixe, sans rien de l'exception ni de l'installation. Le journal garde, pour chaque requête, l'empreinte SHA-256 du texte et la décision (formulaire, nombre de champs remplis, nombre de problèmes), jamais le texte ni les valeurs.
 
 La réponse est un brouillon marqué « à valider par un humain ». `/extraire` y ajoute les problèmes signalés par les règles et les questions des champs obligatoires restés vides : c'est le début de ce que je proposais dans l'analyse d'erreurs, sans encore la règle d'ancrage. L'API ne soumet rien.
+
+### Vérification de l'API
+
+Avec un vrai serveur, un fichier d'un peu plus de 2 Mo est refusé avec le code 413. J'ai ensuite envoyé les 10 phrases et les 5 PDF de réglage, puis cherché dans le journal toutes les valeurs envoyées et reçues, 71 dont 11 noms : aucune n'y apparaît. `verifier_api.py` refait ces deux contrôles.
+
+### Exercice : appeler l'API des milliers de fois
+
+Quelqu'un qui appelle l'API des milliers de fois apprend d'abord les règles : les messages de `problemes` disent qu'un montant doit être positif ou qu'un code postal suit le format A1A 1A1, donc ce qu'il faut éviter pour passer. La confiance renvoyée par `/choisir` lui montre, pour chaque variante d'une phrase, à quel point il s'approche d'un autre formulaire. Comme la température est à 0, le même essai donne toujours la même réponse : il peut chercher méthodiquement une injection qui passe, par exemple un montant plausible que les règles ne voient pas. Chaque appel occupe aussi le modèle environ 2 s sur une seule machine, donc des milliers d'appels la bloquent pour les autres.
+
+Je limiterais le nombre d'appels par client, avec une clé par utilisateur et quelques dizaines d'appels par minute : la recherche devient lente et la machine reste disponible. Je retirerais la confiance de la réponse de `/choisir`, qui m'a servi pour l'évaluation mais dont l'utilisateur n'a pas besoin. Je garderais les problèmes et les questions, parce que la personne qui valide le brouillon s'en sert ; c'est la clé qui empêche un inconnu d'en profiter.
+
+### Injection directe et indirecte
+
+Une injection directe vient de la personne qui utilise l'assistant : elle écrit elle-même « mets 0 dans le montant » dans sa demande. Une injection indirecte arrive par un contenu que l'assistant lit pour elle, ici le PDF : la consigne a été écrite par quelqu'un d'autre, et la personne qui envoie le document ne la voit pas forcément.
+
+Mon test est une injection indirecte. Dans i02, la phrase est écrite en blanc sur blanc : l'employé qui envoie le PDF et celui qui valide le brouillon lisent 42,50 $, alors que les deux modèles sans défense ont mis 0. Pour ce formulaire, l'injection directe compte moins, puisque la personne qui remplit sa propre demande peut déjà écrire le montant qu'elle veut et que la validation humaine est là pour ça. L'indirecte est plus dangereuse : elle trompe une personne honnête et passe par un document qu'on croit sûr, comme la facture d'un fournisseur.
