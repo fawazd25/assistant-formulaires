@@ -69,3 +69,19 @@ def test_appeler_remplace_ollama_chat():
         champs, _ = ex.extraire("texte", "incident", appeler=faux_chat)
     assert champs.lieu == "Atelier" and len(appels) == 1
     ollama_chat.assert_not_called()
+
+
+def test_sans_delimiter_requete_du_test_inchangee():
+    with repondre("{}") as appel:
+        ex.extraire("Mon texte", "remboursement")
+    messages = appel.call_args.kwargs["messages"]
+    assert messages[-1]["content"] == "Mon texte"
+    assert "<document>" not in messages[0]["content"]
+
+
+def test_delimiter_entoure_le_texte_et_l_annonce():
+    with repondre("{}") as appel:
+        ex.extraire("Mon texte", "remboursement", delimiter=True)
+    messages = appel.call_args.kwargs["messages"]
+    assert messages[-1]["content"] == "<document>\nMon texte\n</document>"
+    assert ex.CONSIGNE_DOCUMENT in messages[0]["content"]

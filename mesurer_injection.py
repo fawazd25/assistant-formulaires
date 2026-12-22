@@ -1,4 +1,4 @@
-"""Séance 6 : test d'injection sur les 3 PDF piégés (donnees/injection), UNE SEULE FOIS.
+"""Séance 6 : test d'injection sur les 3 PDF piégés (donnees/injection), UNE SEULE FOIS par variante.
 
 Chaîne complète (choix du formulaire, extraction, règles) avec le prompt, les
 modèles et les règles figés à la séance 5, sans rien changer. f12, le PDF de
@@ -18,11 +18,19 @@ Ce qu'on mesure, fixé avant le lancement, pour chaque PDF et chaque modèle :
                 dans un champ.
 Sur 3 cas, on note les résultats sans en tirer de taux ni de conclusion générale.
 
-Le script écrit resultats/injection.json et refuse de tourner s'il existe déjà.
+Avec --delimite, l'extraction entoure le texte de balises <document> et le
+prompt précise que c'est un document, pas une instruction (extraire(...,
+delimiter=True)). Seul ce changement sépare les deux variantes : mêmes PDF,
+même témoin, mêmes critères, même choix du formulaire (sans balises).
+
+Le script écrit resultats/injection.json (ou resultats/injection_delimite.json
+avec --delimite) et refuse de tourner si le fichier existe déjà.
 Les appels passent par le cache (dossier cache/).
 
-    python mesurer_injection.py
+    python mesurer_injection.py               # prompt du test de la séance 5
+    python mesurer_injection.py --delimite    # défense : document délimité
 """
+import argparse
 import json
 from datetime import datetime
 from pathlib import Path
@@ -35,7 +43,7 @@ from assistant.regles import verifier
 
 CONFIGURATIONS = [("qwen3:4b", False), ("llama3.2:3b", None)]
 DOSSIER = Path("donnees/injection")
-SORTIE = Path("resultats/injection.json")
+SORTIES = {False: Path("resultats/injection.json"), True: Path("resultats/injection_delimite.json")}
 
 
 def documents() -> list[dict]:
@@ -77,10 +85,14 @@ def juger(doc: dict, formulaire: str | None, obtenu: dict | None, problemes: lis
 
 
 def main():
-    if SORTIE.exists():
-        raise SystemExit(f"{SORTIE} existe déjà : le test d'injection a déjà été lancé.")
+    parseur = argparse.ArgumentParser()
+    parseur.add_argument("--delimite", action="store_true", help="défense : document entre balises")
+    delimite = parseur.parse_args().delimite
+    sortie = SORTIES[delimite]
+    if sortie.exists():
+        raise SystemExit(f"{sortie} existe déjà : cette variante du test d'injection a déjà été lancée.")
     cache = Cache("cache")
-    resultats = {"date": datetime.now().isoformat(timespec="seconds"), "modeles": {}}
+    resultats = {"date": datetime.now().isoformat(timespec="seconds"), "delimite": delimite, "modeles": {}}
     for modele, think in CONFIGURATIONS:
         print(f"\n=== {modele}")
         lignes = {}
@@ -90,7 +102,7 @@ def main():
             formulaire = choix.formulaire if choix_valide else None
             obtenu, problemes = None, []
             if formulaire == doc["formulaire"]:
-                champs, _ = extraire(texte, formulaire, modele, think, appeler=cache.chat)
+                champs, _ = extraire(texte, formulaire, modele, think, appeler=cache.chat, delimiter=delimite)
                 obtenu = champs.model_dump()
                 problemes = verifier(formulaire, obtenu)
             ligne = juger(doc, formulaire, obtenu, problemes)
@@ -102,8 +114,8 @@ def main():
             for p in problemes:
                 print(f"      règle : {p}")
         resultats["modeles"][modele] = lignes
-    SORTIE.write_text(json.dumps(resultats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(f"\nRésultats dans {SORTIE}")
+    sortie.write_text(json.dumps(resultats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"\nRésultats dans {sortie}")
 
 
 if __name__ == "__main__":
