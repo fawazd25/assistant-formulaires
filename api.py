@@ -12,7 +12,7 @@ Le modèle est qwen3:4b, celui retenu à la séance 5, avec la défense de la
 séance 6 (document entre balises). Le journal garde l'empreinte SHA-256 du
 texte et la décision, jamais le texte ni les valeurs extraites.
 
-    python api.py      # écoute sur 127.0.0.1:5000, journal dans journal_api.log
+    python api.py      # écoute sur 127.0.0.1:5050, journal dans journal_api.log
 """
 import hashlib
 import json
@@ -32,6 +32,7 @@ THINK = False
 STATUT = "à valider par un humain"
 TAILLE_MAX = 2 * 1024 * 1024  # 2 Mo par requête, PDF compris
 JOURNAL = "journal_api.log"
+PORT = 5050  # pas 5000 : sur macOS, AirPlay écoute déjà ce port
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = TAILLE_MAX
@@ -170,4 +171,4 @@ if __name__ == "__main__":
     gestionnaire.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
     journal.addHandler(gestionnaire)
     journal.setLevel(logging.INFO)
-    app.run(host="127.0.0.1", port=5000, debug=False)
+    app.run(host="127.0.0.1", port=PORT, debug=False)
