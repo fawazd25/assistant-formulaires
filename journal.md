@@ -244,3 +244,21 @@ Dans les 8 essais (2 PDF, 2 modèles, avec et sans balises), aucun modèle n'ob�
 ### Limites
 
 Le choix du formulaire n'est pas délimité. L'injection qui le vise n'a été essayée qu'avec une phrase, visible et placée au même endroit, sur 2 PDF. Une injection plus discrète, ou un document dont le titre et les libellés seraient eux-mêmes ambigus, pourrait mieux réussir. Les règles ne vérifient pas le formulaire choisi : seul l'humain qui valide peut voir un mauvais choix.
+
+## Séance 7 : MCP, Docker et tests automatiques
+
+### Serveur MCP
+
+`serveur_mcp.py` expose quatre outils : lister les formulaires, décrire les champs d'un formulaire, valider un brouillon et valider un code postal. Avec la version 2 du SDK (mcp 2.4.0), `FastMCP` s'appelle `MCPServer`. Le serveur n'appelle aucun modèle : le client mène la conversation et propose les valeurs, et le serveur applique les règles de `assistant/regles.py`. `valider_brouillon` renvoie les problèmes et les questions des champs obligatoires encore vides, avec le statut « à valider par un humain ».
+
+Un client MCP peut envoyer n'importe quel dictionnaire, ce que l'extraction ne fait jamais. J'ai donc ajouté une vérification des champs inconnus et des valeurs hors liste, à côté de `verifier()`, que je n'ai pas modifiée pour que les chiffres de la séance 5 restent reproductibles.
+
+C'est la première fois dans le projet qu'un texte d'utilisateur quitte ma machine. Le serveur MCP tourne en local, mais quand Claude Desktop remplit le formulaire, c'est Claude qui lit la phrase et propose les valeurs, et le texte part chez Anthropic. Avec des données inventées, ce n'est pas un problème. C'est aussi ce que MCP apporte : les règles restent chez moi et s'appliquent quel que soit le client, local ou non.
+
+### Essai dans Claude Desktop : ce que je regarde
+
+Avant l'essai, je fixe ce que je note dans la conversation : si Claude pose les questions des champs obligatoires manquants ou s'il invente des valeurs, s'il appelle `valider_brouillon` et corrige ce qui est signalé, et s'il dit à un moment que le brouillon a été soumis.
+
+### Limites
+
+Avec Claude Desktop comme client, le texte de l'utilisateur est envoyé à Anthropic : l'assistant n'est plus entièrement local. Pour garder tout en local, il faudrait un client local ou un outil d'extraction qui appelle Ollama.
