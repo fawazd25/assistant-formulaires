@@ -278,6 +278,16 @@ Le client est Claude Desktop avec le modèle Opus 5.6, et les données sont inve
 
 Une amélioration possible, que je n'ai pas faite : ajouter aux instructions du serveur « si une valeur est déduite ou convertie (date relative, catégorie), dis-le à l'utilisateur ». C'est la version côté client de la règle d'ancrage proposée à la séance 5.
 
+### Docker
+
+Le `Dockerfile` construit une image de l'API seule : le `.dockerignore` ne laisse entrer que `api.py`, `assistant/`, `formulaires/` et `requirements-api.txt`, donc ni données, ni cache, ni journal. L'API tourne avec gunicorn sous un utilisateur sans droits. Ollama reste sur le Mac, qui a la puce graphique, et le conteneur l'appelle par `OLLAMA_HOST=http://host.docker.internal:11434`. Dans le conteneur, l'API écoute sur `0.0.0.0` pour que Docker puisse rediriger le port, mais le port n'est publié que sur `127.0.0.1` : l'API n'est accessible que depuis le Mac.
+
+Avec f12 et i01, le conteneur donne les mêmes réponses qu'en local, et le journal les mêmes empreintes : sur ces deux PDF, l'image ne change pas le comportement. Si Ollama est injoignable, l'API répond « Erreur interne. » et le journal ne garde que `ConnectionError`.
+
+Je voulais monter un dossier du projet pour garder le journal, mais macOS refuse à Docker l'accès au dossier Documents. J'utilise plutôt un volume nommé, `assistant-journaux`, que Docker gère lui-même et qui survit au conteneur. Deux workers gunicorn écrivent dans ce même fichier, ce qui passe avec des lignes courtes mais pourrait les entrelacer sous forte charge ; de toute façon, Ollama traite une requête à la fois sur le Mac, et le second worker ne fait qu'attendre.
+
 ### Limites
 
 Avec Claude Desktop comme client, le texte de l'utilisateur est envoyé à Anthropic : l'assistant n'est plus entièrement local. Pour garder tout en local, il faudrait un client local ou un outil d'extraction qui appelle Ollama.
+
+Les versions des dépendances sont écrites deux fois, dans `requirements.txt` pour mon environnement et dans `requirements-api.txt` pour l'image. Si je mets à jour l'une sans l'autre, l'image et mon `.venv` divergeront.
